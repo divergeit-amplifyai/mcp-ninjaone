@@ -42,6 +42,7 @@ as on a laptop. Committed defaults are read only.
 |---|---|---|
 | Internet to ingress | Anonymous callers | Every `/mcp` request needs a valid token, or 401 with a `resource_metadata` challenge. `/healthz` and the metadata reveal nothing. Optional `allowedIpRanges`. |
 | Caller to server | Forged or stolen token | RS256 signature from the tenant JWKS; issuer, `tid` and audience must be this tenant and this app; `exp` and `nbf` with 60 s skew; `mcp.access` scope or a configured app role. Require user assignment on the enterprise app to limit who can get a token. |
+| Caller to tools | Every signed-in user gets the same gates | Optional RBAC: `MCP_RBAC_READ_ROLE`, `MCP_RBAC_WRITE_ROLE` and `MCP_RBAC_DESTRUCTIVE_ROLE` map the token's app roles to a tier. A caller can never exceed the deployment's `NINJAONE_MODE` and `NINJAONE_ALLOW_DESTRUCTIVE`. See [Per-caller RBAC](#per-caller-rbac). |
 | Caller to server | Browser CSRF, DNS rebinding | Any `Origin` must be on `MCP_ALLOWED_ORIGINS`. |
 | Server to NinjaOne | Token passthrough | The caller's token is dropped at the door; NinjaOne is called with the deployment's API client. Every signed-in user acts as that one identity, so grant the API client only the `monitoring` scope unless writes are intended, and set `NINJAONE_ALLOWED_ORG_IDS` where you can. |
 | Secrets at rest | Sprawl | Secrets arrive as secure parameters and land in Key Vault only, never in app settings, the image, or logs. |
@@ -94,6 +95,41 @@ Tokens under 32 characters stop the container at startup. Rotate by setting a
 comma-separated pair (new, old) and running `azd provision`, then drop the old
 one. Entra is the better default: per user, revocable, no shared secret.
 
+## Per-caller RBAC
+
+`infra/scripts/entra-app.sh` creates three app roles on the registration and,
+inside an azd environment, sets the matching variables:
+
+| App role | Variable | The caller may use |
+|---|---|---|
+| `NinjaOne.Read` | `MCP_RBAC_READ_ROLE` | read tools only |
+| `NinjaOne.Write` | `MCP_RBAC_WRITE_ROLE` | read and write tools |
+| `NinjaOne.Destructive` | `MCP_RBAC_DESTRUCTIVE_ROLE` | every tool, including reboots, scripts and deletes |
+
+How it decides:
+
+1. The token is verified first (signature, issuer, tenant, audience, scope).
+2. The caller gets the highest tier whose role is in the token's `roles`
+   claim (group ids in `groups` also match, if you emit them).
+3. With `MCP_RBAC_READ_ROLE` set, a caller with none of the roles gets 403.
+   Without it, such a caller gets read tools only.
+4. The deployment's gates still apply on top. `NinjaOne.Destructive` does
+   nothing while `NINJAONE_ALLOW_DESTRUCTIVE=false`.
+
+`ninjaone_status_gate` reports the caller's tier as `caller_tier`, and a
+refused write names the role to ask for.
+
+Assign roles in Entra admin center > Enterprise applications > your app >
+Users and groups. Also set "Assignment required" so only assigned people can
+get a token:
+
+```bash
+az ad sp update --id <client-id> --set appRoleAssignmentRequired=true
+```
+
+To turn RBAC off, unset the three variables (`azd env set MCP_RBAC_READ_ROLE ""`
+and so on) and run `azd provision`.
+
 ## Deploy from GitHub Actions
 
 `.github/workflows/deploy-azure.yml` does nothing until the repository variable
@@ -125,7 +161,7 @@ Control Administrator, at subscription scope.
 | Repository variable | `DEPLOY_AZURE_ENABLED` | `true` turns the workflow on. |
 | Environment variable | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` | The deploying identity. |
 | Environment variable | `AZURE_ENV_NAME`, `AZURE_LOCATION` | Same as the azd environment. |
-| Environment variable (optional) | `NINJAONE_REGION`, `NINJAONE_SCOPES`, `NINJAONE_TOOLSETS`, `NINJAONE_MODE`, `NINJAONE_ALLOW_DESTRUCTIVE`, `NINJAONE_ALLOWED_ORG_IDS`, `MCP_HTTP_AUTH`, `MCP_ENTRA_CLIENT_ID`, `MCP_ENTRA_APP_ID_URI`, `MCP_ALLOWED_ORIGINS`, `MCP_MIN_REPLICAS` | Applied when `provision` is ticked. Unset means `us`, `monitoring`, read only, Entra, scale to zero. |
+| Environment variable (optional) | `NINJAONE_REGION`, `NINJAONE_SCOPES`, `NINJAONE_TOOLSETS`, `NINJAONE_MODE`, `NINJAONE_ALLOW_DESTRUCTIVE`, `NINJAONE_ALLOWED_ORG_IDS`, `MCP_HTTP_AUTH`, `MCP_ENTRA_CLIENT_ID`, `MCP_ENTRA_APP_ID_URI`, `MCP_RBAC_READ_ROLE`, `MCP_RBAC_WRITE_ROLE`, `MCP_RBAC_DESTRUCTIVE_ROLE`, `MCP_ALLOWED_ORIGINS`, `MCP_MIN_REPLICAS` | Applied when `provision` is ticked. Unset means `us`, `monitoring`, read only, Entra, scale to zero. |
 | Environment secret | `NINJAONE_CLIENT_ID`, `NINJAONE_CLIENT_SECRET`, `MCP_BEARER_TOKEN` (bearer mode) | Read only when `provision` is ticked; provisioning rewrites the Key Vault secrets. |
 
 The run ends by checking `/healthz` and that `POST /mcp` without a token
@@ -190,6 +226,7 @@ rest from the azd environment. Names and meanings are the same in every lane
 | `MCP_ENTRA_TENANT_ID` | Bicep | The subscription's tenant. |
 | `MCP_ENTRA_CLIENT_ID`, `MCP_ENTRA_APP_ID_URI` | azd env (`entra-app.sh`) | The MCP app registration. |
 | `MCP_ENTRA_SCOPE`, `MCP_ENTRA_ROLE` | not set by Bicep | Defaults `mcp.access` and none (app-only tokens refused). |
+| `MCP_RBAC_READ_ROLE`, `MCP_RBAC_WRITE_ROLE`, `MCP_RBAC_DESTRUCTIVE_ROLE` | azd env (`entra-app.sh`) | Optional per-caller tiers from app roles. Unset means every caller gets the deployment's gates. |
 | `MCP_BEARER_TOKEN` | Key Vault | Bearer mode: 32+ characters, comma separate two while rotating. |
 | `MCP_ALLOWED_ORIGINS` | azd env | Browser origins allowed to call `/mcp`. |
 

@@ -25,6 +25,8 @@ export interface Caller {
   /** Stable subject for logs: an object id, an app id, an email, or "token:<n>". Never the token. */
   subject: string;
   kind: 'user' | 'app' | 'token' | 'local';
+  /** App roles (Entra `roles`) and groups (`groups`, or Access `custom.groups`) for RBAC. Empty for bearer and none. */
+  roles: string[];
 }
 
 export class AuthFailure extends Error {
@@ -86,8 +88,18 @@ function scopesOf(claims: JWTPayload): string[] {
   return [];
 }
 
+function strings(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((r): r is string => typeof r === 'string') : [];
+}
+
 function rolesOf(claims: JWTPayload): string[] {
-  return Array.isArray(claims.roles) ? claims.roles.filter((r): r is string => typeof r === 'string') : [];
+  return strings(claims.roles);
+}
+
+/** Everything RBAC may match: app roles, then group names or ids from either place a token may carry them. */
+function rbacNamesOf(claims: JWTPayload): string[] {
+  const custom = claims.custom && typeof claims.custom === 'object' ? (claims.custom as Record<string, unknown>) : {};
+  return [...new Set([...strings(claims.roles), ...strings(claims.groups), ...strings(custom.groups)])];
 }
 
 async function verify(token: string, keys: JWTVerifyGetKey, issuer: string, audience: string[]): Promise<JWTPayload> {
@@ -126,14 +138,14 @@ async function verifyEntra(token: string, auth: EntraAuth, keys: JWTVerifyGetKey
     if (auth.requiredRole && !roles.includes(auth.requiredRole)) throw new AuthFailure(`Token lacks the ${auth.requiredRole} app role.`, 403, 'insufficient_scope');
   }
   const subject = String(claims.oid ?? claims.azp ?? claims.sub ?? 'unknown');
-  return { subject, kind: appOnly ? 'app' : 'user' };
+  return { subject, kind: appOnly ? 'app' : 'user', roles: rbacNamesOf(claims) };
 }
 
 async function verifyAccess(token: string, auth: AccessAuth, keys: JWTVerifyGetKey): Promise<Caller> {
   const claims = await verify(token, keys, auth.teamOrigin, [auth.audience]);
   // Service tokens carry common_name instead of email.
   const subject = String(claims.email ?? claims.common_name ?? claims.sub ?? 'unknown');
-  return { subject, kind: typeof claims.email === 'string' ? 'user' : 'app' };
+  return { subject, kind: typeof claims.email === 'string' ? 'user' : 'app', roles: rbacNamesOf(claims) };
 }
 
 export type Authenticator = (headers: Headers) => Promise<Caller>;
@@ -142,7 +154,7 @@ export type Authenticator = (headers: Headers) => Promise<Caller>;
 export function makeAuthenticator(auth: InboundAuth, keyFactory: KeyResolverFactory = remoteKeys): Authenticator {
   switch (auth.mode) {
     case 'none':
-      return async () => ({ subject: 'local', kind: 'local' });
+      return async () => ({ subject: 'local', kind: 'local', roles: [] });
     case 'bearer':
       return async (headers) => {
         const token = bearerOf(headers.get('authorization'));
@@ -153,7 +165,7 @@ export function makeAuthenticator(auth: InboundAuth, keyFactory: KeyResolverFact
           if ((await timingSafeEqualStrings(token, auth.tokens[i] ?? '')) && matched === -1) matched = i;
         }
         if (matched === -1) throw new AuthFailure('Invalid bearer token.', 401, 'invalid_token');
-        return { subject: `token:${matched + 1}`, kind: 'token' };
+        return { subject: `token:${matched + 1}`, kind: 'token', roles: [] };
       };
     case 'entra': {
       const keys = keyFactory(auth.jwksUrl);

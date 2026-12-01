@@ -11,6 +11,8 @@ name: Deploy to Cloudflare
 #   MCP_HTTP_AUTH            access (default) or bearer
 #   MCP_ACCESS_TEAM_DOMAIN   access mode: <team>.cloudflareaccess.com
 #   MCP_ACCESS_AUD           access mode: the Access application's AUD tag
+#   MCP_RBAC_READ_ROLE, MCP_RBAC_WRITE_ROLE, MCP_RBAC_DESTRUCTIVE_ROLE
+#                            access mode, optional: Access group names mapped to tiers
 #   MCP_URL                  optional: the /mcp URL to smoke test when it is not workers.dev
 # Worker secrets (NINJAONE_CLIENT_ID, NINJAONE_CLIENT_SECRET, and MCP_BEARER_TOKEN in
 # bearer mode) are set once with `npx wrangler secret put <NAME> --env <env>`;
@@ -45,6 +47,9 @@ jobs:
       AUTH_MODE: ${{ vars.MCP_HTTP_AUTH || 'access' }}
       ACCESS_TEAM_DOMAIN: ${{ vars.MCP_ACCESS_TEAM_DOMAIN }}
       ACCESS_AUD: ${{ vars.MCP_ACCESS_AUD }}
+      RBAC_READ: ${{ vars.MCP_RBAC_READ_ROLE }}
+      RBAC_WRITE: ${{ vars.MCP_RBAC_WRITE_ROLE }}
+      RBAC_DESTRUCTIVE: ${{ vars.MCP_RBAC_DESTRUCTIVE_ROLE }}
     steps:
       - name: Production deploys run from main only
         if: inputs.environment == 'production' && github.ref != 'refs/heads/main'
@@ -97,6 +102,9 @@ jobs:
           args=(--env "$TARGET_ENV" --var "MCP_HTTP_AUTH:$AUTH_MODE")
           if [ "$AUTH_MODE" = access ]; then
             args+=(--var "MCP_ACCESS_TEAM_DOMAIN:$ACCESS_TEAM_DOMAIN" --var "MCP_ACCESS_AUD:$ACCESS_AUD")
+            [ -z "$RBAC_READ" ] || args+=(--var "MCP_RBAC_READ_ROLE:$RBAC_READ")
+            [ -z "$RBAC_WRITE" ] || args+=(--var "MCP_RBAC_WRITE_ROLE:$RBAC_WRITE")
+            [ -z "$RBAC_DESTRUCTIVE" ] || args+=(--var "MCP_RBAC_DESTRUCTIVE_ROLE:$RBAC_DESTRUCTIVE")
           fi
           npx wrangler deploy "${args[@]}" 2>&1 | tee deploy.log
           url="$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' deploy.log | head -n 1 || true)"

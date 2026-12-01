@@ -12,6 +12,7 @@ name: Deploy to Azure
 #   NINJAONE_REGION, NINJAONE_SCOPES, NINJAONE_TOOLSETS,
 #   NINJAONE_MODE, NINJAONE_ALLOW_DESTRUCTIVE, NINJAONE_ALLOWED_ORG_IDS,
 #   MCP_HTTP_AUTH, MCP_ENTRA_CLIENT_ID, MCP_ENTRA_APP_ID_URI,
+#   MCP_RBAC_READ_ROLE, MCP_RBAC_WRITE_ROLE, MCP_RBAC_DESTRUCTIVE_ROLE,
 #   MCP_ALLOWED_ORIGINS, MCP_MIN_REPLICAS                     optional; unset means us, monitoring, read only, entra, scale to zero
 # azure environment secrets (only read when provision is ticked):
 #   NINJAONE_CLIENT_ID, NINJAONE_CLIENT_SECRET, MCP_BEARER_TOKEN (bearer mode only)
@@ -88,6 +89,9 @@ jobs:
           MCP_HTTP_AUTH: ${{ vars.MCP_HTTP_AUTH }}
           MCP_ENTRA_CLIENT_ID: ${{ vars.MCP_ENTRA_CLIENT_ID }}
           MCP_ENTRA_APP_ID_URI: ${{ vars.MCP_ENTRA_APP_ID_URI }}
+          MCP_RBAC_READ_ROLE: ${{ vars.MCP_RBAC_READ_ROLE }}
+          MCP_RBAC_WRITE_ROLE: ${{ vars.MCP_RBAC_WRITE_ROLE }}
+          MCP_RBAC_DESTRUCTIVE_ROLE: ${{ vars.MCP_RBAC_DESTRUCTIVE_ROLE }}
           MCP_ALLOWED_ORIGINS: ${{ vars.MCP_ALLOWED_ORIGINS }}
           MCP_MIN_REPLICAS: ${{ vars.MCP_MIN_REPLICAS }}
         run: |
@@ -95,6 +99,7 @@ jobs:
           # Non-secret settings only. Secrets stay in the process environment of the provision step.
           for name in NINJAONE_REGION NINJAONE_SCOPES NINJAONE_TOOLSETS NINJAONE_MODE NINJAONE_ALLOW_DESTRUCTIVE \
                       NINJAONE_ALLOWED_ORG_IDS MCP_HTTP_AUTH MCP_ENTRA_CLIENT_ID MCP_ENTRA_APP_ID_URI \
+                      MCP_RBAC_READ_ROLE MCP_RBAC_WRITE_ROLE MCP_RBAC_DESTRUCTIVE_ROLE \
                       MCP_ALLOWED_ORIGINS MCP_MIN_REPLICAS; do
             if [ -n "${!name}" ]; then azd env set "$name" "${!name}"; fi
           done

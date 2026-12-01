@@ -267,3 +267,55 @@ test('entra: metadata, challenge, and every token failure mode', async () => {
     await s.close();
   }
 });
+
+// ------------------------------------------------------------------ RBAC
+
+test('settings: RBAC needs entra or access, and distinct role names', () => {
+  assert.match(loadRemoteSettings({ ...bearerEnv, MCP_RBAC_WRITE_ROLE: 'NinjaOne.Write' }, 'node').fatal.join(' '), /MCP_RBAC_READ_ROLE.*entra or access/);
+  const dup = loadRemoteSettings(
+    { MCP_HTTP_AUTH: 'entra', MCP_ENTRA_TENANT_ID: TENANT, MCP_ENTRA_CLIENT_ID: CLIENT, MCP_PUBLIC_URL: PUBLIC_URL, MCP_RBAC_READ_ROLE: 'X', MCP_RBAC_WRITE_ROLE: 'X' },
+    'node',
+  );
+  assert.match(dup.fatal.join(' '), /must differ/);
+});
+
+test('entra RBAC: roles cap the tier under the deployment gates, unmapped callers are refused', async () => {
+  const keys = await makeKeys();
+  const s = await serve(
+    {
+      MCP_HTTP_AUTH: 'entra',
+      MCP_ENTRA_TENANT_ID: TENANT,
+      MCP_ENTRA_CLIENT_ID: CLIENT,
+      MCP_PUBLIC_URL: PUBLIC_URL,
+      MCP_RBAC_READ_ROLE: 'NinjaOne.Read',
+      MCP_RBAC_WRITE_ROLE: 'NinjaOne.Write',
+      MCP_RBAC_DESTRUCTIVE_ROLE: 'NinjaOne.Destructive',
+    },
+    { keyFactory: keys.keyFactory, configEnv: { NINJAONE_MODE: 'write' } },
+  );
+  const issuer = `https://login.microsoftonline.com/${TENANT}/v2.0`;
+  const user = (roles) => ({ iss: issuer, aud: CLIENT, tid: TENANT, scp: 'mcp.access', oid: 'user-1', roles });
+  const as = async (roles, body) => s.post(body, { authorization: `Bearer ${await keys.sign(user(roles))}` });
+  const gate = async (roles) => JSON.parse(toolText(await (await as(roles, rpc('tools/call', { name: 'ninjaone_status_gate', arguments: {} }))).json()));
+  const reset = async (roles) => toolText(await (await as(roles, rpc('tools/call', { name: 'ninjaone_reset_alert', arguments: { alert_uid: 'a1', confirm: true } }))).json());
+  try {
+    const none = await as([], rpc('tools/list'));
+    assert.equal(none.status, 403);
+    assert.match(none.headers.get('www-authenticate') ?? '', /insufficient_scope/);
+
+    const reader = await gate(['NinjaOne.Read']);
+    assert.equal(reader.caller_tier, 'read');
+    assert.equal(reader.write_tools_runnable, false);
+    assert.match(await reset(['NinjaOne.Read']), /your role on this deployment allows read tools only/);
+
+    const writer = await gate(['NinjaOne.Write']);
+    assert.equal(writer.caller_tier, 'write');
+    assert.equal(writer.write_tools_runnable, true);
+    // The deployment's second gate is closed, so even the destructive role cannot run destructive tools.
+    const admin = await gate(['NinjaOne.Destructive', 'NinjaOne.Read']);
+    assert.equal(admin.caller_tier, 'destructive');
+    assert.equal(admin.destructive_tools_runnable, false);
+  } finally {
+    await s.close();
+  }
+});

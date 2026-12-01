@@ -23,6 +23,7 @@
  *    cookies and Access assertions are dropped, so the inbound credential can
  *    never reach a tool or the upstream API.
  *  - Gate settings come from the deployment's Config, never from the request.
+ *    With MCP_RBAC_* set, the caller's verified roles can only narrow them.
  *
  * Runtime-neutral: no node: imports.
  */
@@ -33,7 +34,7 @@ import { SERVER_NAME, SERVER_TITLE, SERVER_VERSION } from '../constants.js';
 import { logStderr } from '../redact.js';
 import { createServer, createShared, type Transport } from '../server.js';
 import { AuthFailure, type Authenticator } from './auth.js';
-import { REMOTE_ENV, type RemoteSettings } from './settings.js';
+import { REMOTE_ENV, tierFor, type RemoteSettings } from './settings.js';
 
 export const MCP_PATH = '/mcp';
 export const PRM_PATH = '/.well-known/oauth-protected-resource';
@@ -158,6 +159,14 @@ export function createMcpHandler(options: HandlerOptions): McpHandler {
       return rpcError(failure.status, failure.message, { 'www-authenticate': challengeFor(settings, failure), ...cors });
     }
 
+    // RBAC: the caller's role caps the tier. The deployment's gates still apply on top.
+    const tier = tierFor(settings.rbac, caller.roles);
+    if (tier === undefined) {
+      logStderr('warn', 'http_rbac_refused', { caller: caller.subject, caller_kind: caller.kind });
+      const failure = new AuthFailure('Your token carries none of the roles this deployment maps to a tier.', 403, 'insufficient_scope');
+      return rpcError(403, failure.message, { 'www-authenticate': challengeFor(settings, failure), ...cors });
+    }
+
     const text = await readCapped(request);
     if (text === 'too_large') return rpcError(413, 'Request body exceeds 1 MB.', cors, -32600);
     let parsed: unknown;
@@ -175,7 +184,8 @@ export function createMcpHandler(options: HandlerOptions): McpHandler {
     const inner = new Request(`http://mcp.invalid${MCP_PATH}`, { method: 'POST', headers });
 
     // One server and one transport per request: stateless, nothing shared between callers.
-    const { server } = createServer(config, { transport: transportName, shared });
+    const callerConfig: Config = settings.rbac ? { ...config, callerTier: tier } : config;
+    const { server } = createServer(callerConfig, { transport: transportName, shared });
     const mcpTransport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     try {
       await server.connect(mcpTransport);
@@ -183,7 +193,7 @@ export function createMcpHandler(options: HandlerOptions): McpHandler {
       const body = response.status === 202 || response.status === 204 ? null : await response.text();
       const out = new Headers(response.headers);
       for (const [k, v] of Object.entries({ ...SECURITY_HEADERS, ...cors })) out.set(k, v);
-      logStderr('info', 'http_request', { caller: caller.subject, caller_kind: caller.kind, status: response.status, ms: Date.now() - started });
+      logStderr('info', 'http_request', { caller: caller.subject, caller_kind: caller.kind, tier: settings.rbac ? tier : undefined, status: response.status, ms: Date.now() - started });
       return new Response(body, { status: response.status, headers: out });
     } finally {
       finish(Promise.allSettled([mcpTransport.close(), server.close()]));

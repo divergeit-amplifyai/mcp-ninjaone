@@ -61,6 +61,15 @@ param entraClientId string = ''
 @description('Entra mode: Application ID URI. Empty means api://<entraClientId>.')
 param entraAppIdUri string = ''
 
+@description('Entra mode, optional RBAC: app role that may use read tools only (MCP_RBAC_READ_ROLE). When set, callers with no mapped role are refused. infra/scripts/entra-app.sh creates NinjaOne.Read, NinjaOne.Write and NinjaOne.Destructive.')
+param rbacReadRole string = ''
+
+@description('Entra mode, optional RBAC: app role that may also use write tools (MCP_RBAC_WRITE_ROLE). Still needs mode=write.')
+param rbacWriteRole string = ''
+
+@description('Entra mode, optional RBAC: app role that may also use destructive tools (MCP_RBAC_DESTRUCTIVE_ROLE). Still needs allowDestructive=true.')
+param rbacDestructiveRole string = ''
+
 @secure()
 @description('Bearer mode: shared token, at least 32 characters (openssl rand -base64 48).')
 param bearerToken string = ''
@@ -110,6 +119,9 @@ module resources 'modules/resources.bicep' = {
     inboundAuth: inboundAuth
     entraClientId: entraClientId
     entraAppIdUri: entraAppIdUri
+    rbacReadRole: rbacReadRole
+    rbacWriteRole: rbacWriteRole
+    rbacDestructiveRole: rbacDestructiveRole
     bearerToken: bearerToken
     allowedOrigins: allowedOrigins
     allowedIpRanges: allowedIpRanges

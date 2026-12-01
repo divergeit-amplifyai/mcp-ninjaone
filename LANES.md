@@ -104,6 +104,9 @@ not, because they mean the same thing in every server.
 | `MCP_ENTRA_ROLE` | d | unset | `entra` mode: app role required in `roles`. Unset refuses app-only tokens. |
 | `MCP_ACCESS_TEAM_DOMAIN` | d, e | unset | `access` mode: `<team>.cloudflareaccess.com`, the pinned issuer. |
 | `MCP_ACCESS_AUD` | d, e | unset | `access` mode: the Access application's AUD tag, the pinned audience. |
+| `MCP_RBAC_READ_ROLE` | d, e | unset | `entra` or `access` mode: role or group that may use read tools. When set, a caller with no mapped role gets 403. |
+| `MCP_RBAC_WRITE_ROLE` | d, e | unset | Role or group that may also use write tools. Never above `<PREFIX>_MODE`. |
+| `MCP_RBAC_DESTRUCTIVE_ROLE` | d, e | unset | Role or group that may also use destructive tools. Never above `<PREFIX>_ALLOW_DESTRUCTIVE`. Any `MCP_RBAC_*` with `none` or `bearer` is fatal. |
 
 Deploy-only settings (never read by the server): `MCP_MIN_REPLICAS` (azd),
 `DEPLOY_AZURE_ENABLED` and `DEPLOY_CLOUDFLARE_ENABLED` (repository variables),
@@ -130,6 +133,7 @@ concrete.
 | No credential, a wrong one, an expired or foreign-signed JWT | 401 with `WWW-Authenticate` (`resource_metadata` in `entra` mode). |
 | Entra token with the wrong audience, issuer or tenant | 401, `error="invalid_token"`. |
 | Entra token without the scope or role | 403, `error="insufficient_scope"`. |
+| RBAC on and the token carries none of the mapped roles, with a read role set | 403, `error="insufficient_scope"`. |
 | Access JWT anywhere but `Cf-Access-Jwt-Assertion`, or with the wrong AUD or team | 401. |
 | `Origin` present and not on `MCP_ALLOWED_ORIGINS` | 403, before auth. |
 | Loopback listener, `Host` not a loopback name | 403 (DNS rebinding guard). |
@@ -148,7 +152,8 @@ And what every remote lane does:
   line or the vendor API, which is called with the deployment's own credential.
 - **Gates from the deployment.** `<PREFIX>_MODE` and
   `<PREFIX>_ALLOW_DESTRUCTIVE` are read from the environment or wrangler vars
-  once. Nothing in a request can change them.
+  once. Nothing in a request can change them. With `MCP_RBAC_*` set, the caller's verified
+  roles or groups can only narrow them for that request (`ctx.config.callerTier`).
 - **`/healthz`** answers `{status, server, version}` with no auth and no
   upstream call. Container probes and deploy smoke tests use it.
 - **RFC 9728** metadata at `/.well-known/oauth-protected-resource` and

@@ -64,6 +64,39 @@ Never committed:
 4. Store both as `MCP_ACCESS_TEAM_DOMAIN` and `MCP_ACCESS_AUD` on the GitHub
    environment (or pass them with `--var` below).
 
+## Per-caller RBAC
+
+Optional. Map Access groups to tiers so not everyone who passes Access gets
+the same tools:
+
+| Variable | The caller may use |
+|---|---|
+| `MCP_RBAC_READ_ROLE` | read tools only |
+| `MCP_RBAC_WRITE_ROLE` | read and write tools |
+| `MCP_RBAC_DESTRUCTIVE_ROLE` | every tool, including reboots, scripts and deletes |
+
+Each value is a group name as it appears in the Access token. The Worker reads
+`groups` and `custom.groups`.
+
+1. Access does not put groups in the application token by default. In Zero
+   Trust > Settings > Authentication, open your identity provider and add an
+   OIDC claim (or SAML attribute) named `groups` that carries the user's
+   groups. See [Application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/).
+2. Keep the mapped group names short and few. Access trims custom claims over
+   about 1 KB. A trimmed claim fails safe: the caller drops to read, or is
+   refused when `MCP_RBAC_READ_ROLE` is set.
+3. Set the variables on the GitHub environment (the deploy workflow passes
+   them with `--var`), or pass `--var MCP_RBAC_WRITE_ROLE:<group>` by hand.
+
+The caller gets the highest tier it matches. With `MCP_RBAC_READ_ROLE` set, a
+caller with none of the groups gets 403; without it, read only. The
+deployment's `NINJAONE_MODE` and `NINJAONE_ALLOW_DESTRUCTIVE` still cap
+everyone. Service tokens carry no groups, so they get read (or 403).
+`ninjaone_status_gate` reports `caller_tier`.
+
+RBAC needs `MCP_HTTP_AUTH=access`. With bearer the Worker answers 503, because
+a shared token has no roles.
+
 ## Deploy by hand
 
 ```bash

@@ -17,6 +17,9 @@ param allowedOrgIds string
 param inboundAuth string
 param entraClientId string
 param entraAppIdUri string
+param rbacReadRole string
+param rbacWriteRole string
+param rbacDestructiveRole string
 @secure()
 param bearerToken string
 param allowedOrigins string
@@ -151,6 +154,9 @@ var entraEnv = [
   { name: 'MCP_ENTRA_TENANT_ID', value: tenantId }
   { name: 'MCP_ENTRA_CLIENT_ID', value: entraClientId }
   { name: 'MCP_ENTRA_APP_ID_URI', value: appIdUri }
+  { name: 'MCP_RBAC_READ_ROLE', value: rbacReadRole }
+  { name: 'MCP_RBAC_WRITE_ROLE', value: rbacWriteRole }
+  { name: 'MCP_RBAC_DESTRUCTIVE_ROLE', value: rbacDestructiveRole }
 ]
 var bearerEnv = [{ name: 'MCP_BEARER_TOKEN', secretRef: 'mcp-bearer-token' }]
 

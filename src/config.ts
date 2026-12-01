@@ -31,6 +31,11 @@ export interface Config {
   writeMode: boolean;
   /** Second gate: `NINJAONE_ALLOW_DESTRUCTIVE=true`, on top of write mode. */
   destructiveAllowed: boolean;
+  /**
+   * Remote lanes with RBAC: the most this caller's role allows. Set per request
+   * by src/remote/handler.ts, never from the environment. Unset means no cap.
+   */
+  callerTier?: 'read' | 'write' | 'destructive' | undefined;
   /** Optional narrowing of the write surface to these tool names. */
   writeAllowlist: string[] | undefined;
   maxConcurrency: number;

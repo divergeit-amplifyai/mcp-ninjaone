@@ -30,7 +30,24 @@ export const REMOTE_ENV = {
   entraRole: 'MCP_ENTRA_ROLE',
   accessTeamDomain: 'MCP_ACCESS_TEAM_DOMAIN',
   accessAud: 'MCP_ACCESS_AUD',
+  rbacReadRole: 'MCP_RBAC_READ_ROLE',
+  rbacWriteRole: 'MCP_RBAC_WRITE_ROLE',
+  rbacDestructiveRole: 'MCP_RBAC_DESTRUCTIVE_ROLE',
 } as const;
+
+/** The most a caller may do. Always narrowed again by the deployment's own gates. */
+export type Tier = 'read' | 'write' | 'destructive';
+
+/**
+ * Per-caller role mapping (entra and access modes only). A caller's tier is the
+ * highest tier whose role or group name appears in its token. A caller with
+ * none of them gets read, unless a read role is set, in which case it is refused.
+ */
+export interface Rbac {
+  read: string | undefined;
+  write: string | undefined;
+  destructive: string | undefined;
+}
 
 /** Shortest shared bearer token accepted (STANDARD.md T2). */
 export const MIN_BEARER_LENGTH = 32;
@@ -78,6 +95,8 @@ export interface RemoteSettings {
   auth: InboundAuth;
   /** Browser origins allowed to call /mcp. Any other Origin is refused with 403. */
   allowedOrigins: string[];
+  /** Per-caller roles, or undefined when every caller gets the deployment's gates. */
+  rbac: Rbac | undefined;
   /** Settings that make the listener unsafe. Node refuses to start; the Worker answers 503. */
   fatal: string[];
 }
@@ -225,5 +244,45 @@ export function loadRemoteSettings(env: Env, runtime: Runtime): RemoteSettings {
     );
   }
 
-  return { runtime, host, port, publicUrl, auth: fatal.length > 0 ? { mode: 'unconfigured' } : auth, allowedOrigins, fatal };
+  const rbac = parseRbac(env, auth, fatal);
+
+  return { runtime, host, port, publicUrl, auth: fatal.length > 0 ? { mode: 'unconfigured' } : auth, allowedOrigins, rbac, fatal };
+}
+
+function parseRbac(env: Env, auth: InboundAuth, fatal: string[]): Rbac | undefined {
+  const rbac: Rbac = {
+    read: value(env, REMOTE_ENV.rbacReadRole),
+    write: value(env, REMOTE_ENV.rbacWriteRole),
+    destructive: value(env, REMOTE_ENV.rbacDestructiveRole),
+  };
+  if (!rbac.read && !rbac.write && !rbac.destructive) return undefined;
+  if (auth.mode !== 'entra' && auth.mode !== 'access' && auth.mode !== 'unconfigured') {
+    fatal.push(
+      `${REMOTE_ENV.rbacReadRole}, ${REMOTE_ENV.rbacWriteRole} and ${REMOTE_ENV.rbacDestructiveRole} need ${REMOTE_ENV.auth}=entra or access: ` +
+        'only those tokens carry roles or groups. Clear them or change the auth mode.',
+    );
+  }
+  const names = [rbac.read, rbac.write, rbac.destructive].filter(Boolean);
+  if (new Set(names).size !== names.length) fatal.push('The MCP_RBAC_* role names must differ from each other.');
+  return rbac;
+}
+
+const RANK: Record<Tier, number> = { read: 0, write: 1, destructive: 2 };
+
+/**
+ * The tier for a caller holding these roles or groups, or undefined when it
+ * must be refused. Without RBAC every caller gets destructive here, which the
+ * deployment's gates then narrow; that keeps today's behavior.
+ */
+export function tierFor(rbac: Rbac | undefined, roles: readonly string[]): Tier | undefined {
+  if (!rbac) return 'destructive';
+  const has = (name: string | undefined) => name !== undefined && roles.includes(name);
+  if (has(rbac.destructive)) return 'destructive';
+  if (has(rbac.write)) return 'write';
+  if (has(rbac.read)) return 'read';
+  return rbac.read ? undefined : 'read';
+}
+
+export function tierAtLeast(tier: Tier, wanted: Tier): boolean {
+  return RANK[tier] >= RANK[wanted];
 }
