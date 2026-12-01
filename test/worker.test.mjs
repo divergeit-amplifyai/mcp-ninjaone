@@ -75,7 +75,11 @@ test('access Worker: team domain and AUD pinned, assertion header only', async (
 test('Worker gates come from vars (read by default) and every request gets a fresh server', async () => {
   const w = harness({ MCP_HTTP_AUTH: 'bearer', MCP_BEARER_TOKEN: GOOD_TOKEN, NINJAONE_MODE: 'read', NINJAONE_ALLOW_DESTRUCTIVE: 'false' });
   const auth = { authorization: `Bearer ${GOOD_TOKEN}` };
-  for (let i = 0; i < 2; i++) assert.equal((await w.post(INITIALIZE(), auth)).status, 200);
+  for (let i = 0; i < 2; i++) {
+    const res = await w.post(INITIALIZE(), auth);
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).result.serverInfo.icons?.[0]?.mimeType, 'image/svg+xml');
+  }
 
   const status = JSON.parse(toolText(await (await w.post(rpc('tools/call', { name: 'ninjaone_status_server', arguments: {} }), auth)).json()));
   assert.equal(status.transport, 'worker');

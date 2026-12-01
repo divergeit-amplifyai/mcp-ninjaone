@@ -37805,6 +37805,15 @@ function registerRoutes(server, ctx, routes) {
   }
 }
 
+// dist/icon.js
+var SERVER_ICONS = [
+  {
+    src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyNDAiIHJ4PSIyMiIgZmlsbD0iIzA1Mzg1NiIvPjxwYXRoIGZpbGw9IiMwNEZGODgiIGQ9Ik02NiA3NSA5NC41IDYwLjVIOTVWMTc0SDY2Wk05NSA4NEMxMDAgNzEgMTEzIDYzIDEzMSA2MyAxNTcgNjMgMTczIDc5IDE3MyAxMDZWMTc0SDE0NFYxMTNDMTQ0IDk4IDEzNCA4OS41IDEyMSA4OS41IDEwNyA4OS41IDk1IDk5IDk1IDExOFoiLz48L3N2Zz4K",
+    mimeType: "image/svg+xml",
+    sizes: ["any"]
+  }
+];
+
 // dist/orgs.js
 var DIRECTORY_TTL_MS = 5 * 6e4;
 var DIRECTORY_PAGE = 500;
@@ -41866,7 +41875,7 @@ function createShared(config2) {
 }
 function createServer(config2, options = {}) {
   const shared = options.shared ?? createShared(config2);
-  const server = new McpServer({ name: SERVER_NAME, title: SERVER_TITLE, version: SERVER_VERSION }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: SERVER_NAME, title: SERVER_TITLE, version: SERVER_VERSION, icons: SERVER_ICONS }, { instructions: INSTRUCTIONS });
   const ctx = {
     config: config2,
     client: shared.client,

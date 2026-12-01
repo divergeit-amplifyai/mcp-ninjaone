@@ -39,6 +39,7 @@ Also:
 - **Deploy workflows:** manual, environment-gated `deploy-azure.yml` (OpenID Connect) and `deploy-cloudflare.yml`, off until `DEPLOY_AZURE_ENABLED` or `DEPLOY_CLOUDFLARE_ENABLED` is `true`, each ending with a smoke test.
 - `npm run check:remote` (lane checks) is part of `npm run check`.
 - The plugin and the `.mcpb` carry `mutations.json` beside the bundled server.
+- **Server icon on every lane:** `serverInfo.icons` carries the NinjaOne mark as an SVG data URI, so stdio, the `.mcpb`, the plugin, Azure and Cloudflare all advertise the same icon with no network fetch. The plugin, `.mcpb`, site favicon, header mark and social card use the same mark.
 
 ### Changed
 

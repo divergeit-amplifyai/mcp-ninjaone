@@ -19,6 +19,7 @@ test('status_server works with no credentials, names what is missing, and calls 
     assert.equal(body.mode, 'read');
     assert.deepEqual(body.scopes, ['monitoring']);
     assert.equal(api.requests.length, 0);
+    assert.equal(server.client.getServerVersion()?.icons?.[0]?.mimeType, 'image/svg+xml');
   } finally {
     await server.close();
     await api.close();

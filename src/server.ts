@@ -13,6 +13,7 @@ import type { Config } from './config.js';
 import { ENV, SERVER_NAME, SERVER_TITLE, SERVER_VERSION, TOOL_PREFIX } from './constants.js';
 import { registerRoutes } from './engine.js';
 import type { ToolKind } from './gate.js';
+import { SERVER_ICONS } from './icon.js';
 import { OrgDirectory } from './orgs.js';
 import { ALL_ROUTES } from './routes/index.js';
 import type { ToolContext } from './spec.js';
@@ -78,7 +79,7 @@ export function createShared(config: Config): Shared {
 export function createServer(config: Config, options: CreateOptions = {}): CreatedServer {
   const shared = options.shared ?? createShared(config);
   const server = new McpServer(
-    { name: SERVER_NAME, title: SERVER_TITLE, version: SERVER_VERSION },
+    { name: SERVER_NAME, title: SERVER_TITLE, version: SERVER_VERSION, icons: SERVER_ICONS },
     { instructions: INSTRUCTIONS },
   );
   const ctx: ToolContext = {

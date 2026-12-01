@@ -173,7 +173,9 @@ test('each request gets its own server: initialize twice, gates from the deploym
     for (let i = 0; i < 2; i++) {
       const res = await s.post(INITIALIZE(), auth);
       assert.equal(res.status, 200);
-      assert.equal((await res.json()).result.serverInfo.name, 'ninja-one-mcp');
+      const info = (await res.json()).result.serverInfo;
+      assert.equal(info.name, 'ninja-one-mcp');
+      assert.equal(info.icons?.[0]?.mimeType, 'image/svg+xml');
       assert.equal(res.headers.get('mcp-session-id'), null);
     }
     const parallel = await Promise.all(
