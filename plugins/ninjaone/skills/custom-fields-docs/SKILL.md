@@ -14,7 +14,8 @@ description: Read and update NinjaOne custom fields (device, organization, locat
    - One end user: `ninjaone_get_end_user_custom_fields`.
    - Many devices: `ninjaone_report_custom_fields` with `df` and `fields` (comma-separated machine names).
    - Organizations, locations and end users in bulk: `ninjaone_report_scoped_custom_fields` (refused under an organization boundary).
-3. Secure fields are never requested and never shown. If the user asks for a secure value, say it is not available through this server. Do not try `ninjaone_api_get` or a download tool to get it.
+3. Values inherit: device, then its assigned end user, then location, then organization. A device can show a value nobody set on it; check the levels above before you call it wrong.
+4. Secure fields are never requested and never shown. If the user asks for a secure value, say it is not available through this server. Do not try `ninjaone_api_get` or a download tool to get it.
 
 ## Updating custom fields
 
@@ -23,6 +24,9 @@ description: Read and update NinjaOne custom fields (device, organization, locat
 3. Call the matching tool with `confirm: true` and a body that names only the fields to change: `ninjaone_update_device_custom_fields`, `ninjaone_update_org_custom_fields`, `ninjaone_update_location_custom_fields`, `ninjaone_update_end_user_custom_fields`, or `ninjaone_update_global_custom_fields` (account-wide, refused under a boundary).
 4. Check `after` matches what you meant. Keep `before`: calling the same tool with the `before` values is the undo.
 5. Many devices: one call per device, listed and approved first. Stop at the first error.
+6. To change a value for a whole client, set it once at the organization or location level instead of on every device, unless devices already override it.
+
+Scripts on a device can also write fields through `ninjarmm-cli`, and only documentation delegate devices can write Documentation fields that way. See `ninjaone://docs/platform-notes`.
 
 Field definitions (`ninjaone_create_custom_field_definition`, `ninjaone_update_custom_field_definition`, deletes) change the account for every client. Treat them as admin work: explain the impact and get an explicit go-ahead. Deletes are destructive.
 

@@ -42,6 +42,7 @@ Also:
 - **Per-caller RBAC on the remote lanes:** `MCP_RBAC_READ_ROLE`, `MCP_RBAC_WRITE_ROLE` and `MCP_RBAC_DESTRUCTIVE_ROLE` map Entra app roles or Cloudflare Access groups to a tier. A caller never exceeds the deployment's gates; `ninjaone_status_gate` reports `caller_tier`. `infra/scripts/entra-app.sh` creates the `NinjaOne.Read`, `NinjaOne.Write` and `NinjaOne.Destructive` app roles, and Bicep and both deploy workflows pass the settings through.
 - **API reference tips:** `docs/api-tips.md`, served as `ninjaone://docs/api-tips` on every lane.
 - **Plugin skills:** device investigation, script runbook, alert hygiene, client review, custom fields and documents, ticketing, remote deploy and API reference, for Claude Code and Codex.
+- **Platform notes:** `docs/platform-notes.md`, served as `ninjaone://docs/platform-notes`: script limits, custom field inheritance and CLI, device lifecycle, knowledge base, integrations, and what has no API. A `device-lifecycle` skill, and the script, custom field and client review skills use these rules.
 - `ACCESSIBILITY.md`.
 - **Server icon on every lane:** `serverInfo.icons` carries the NinjaOne mark as an SVG data URI, so stdio, the `.mcpb`, the plugin, Azure and Cloudflare all advertise the same icon with no network fetch. The plugin, `.mcpb`, site favicon, header mark and social card use the same mark.
 

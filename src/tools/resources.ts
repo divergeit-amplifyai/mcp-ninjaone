@@ -3,11 +3,12 @@
  *
  *  - ninjaone://docs/llms.txt         NinjaOne public docs index (llms.txt, inlined at build time)
  *  - ninjaone://docs/device-filters   the df syntax, condensed
+ *  - ninjaone://docs/platform-notes   platform rules behind the API: scripts, custom fields, lifecycle, docs, integrations
  *  - ninjaone://docs/api-tips         how the NinjaOne API behaves: auth, ids, paging, time, errors (docs/api-tips.md)
  */
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { API_TIPS, LLMS_TXT } from '../generated/llms.js';
+import { API_TIPS, LLMS_TXT, PLATFORM_NOTES } from '../generated/llms.js';
 
 export const DEVICE_FILTERS = `# NinjaOne device filters (df)
 
@@ -54,5 +55,15 @@ export function registerResources(server: McpServer): void {
       mimeType: 'text/markdown',
     },
     async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: API_TIPS }] }),
+  );
+  server.registerResource(
+    'ninjaone_platform_notes',
+    'ninjaone://docs/platform-notes',
+    {
+      description:
+        'NinjaOne platform rules behind the API: script limits, custom field inheritance and CLI, device lifecycle states, knowledge base archiving, integrations (antivirus, IT Glue, PSA, Intune, vulnerability imports) and what has no API.',
+      mimeType: 'text/markdown',
+    },
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: PLATFORM_NOTES }] }),
   );
 }

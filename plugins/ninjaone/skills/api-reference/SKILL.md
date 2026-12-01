@@ -8,6 +8,7 @@ description: Answer how the NinjaOne Public API works and reach operations no ty
 ## 1. Read the references first
 
 - `ninjaone://docs/api-tips`: auth and scopes, regions, ids, paging, the `/v2/queries` reports, time units, custom fields, activities, error codes and pitfalls.
+- `ninjaone://docs/platform-notes`: platform rules behind the API (script limits, custom field inheritance, device lifecycle, knowledge base, integrations) and features with no API at all.
 - `ninjaone://docs/device-filters`: the `df` syntax.
 - `ninjaone://docs/llms.txt`: links to NinjaOne's API reference and help articles.
 

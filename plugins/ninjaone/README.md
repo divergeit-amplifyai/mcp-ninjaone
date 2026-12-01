@@ -7,6 +7,7 @@ The NinjaOne plugin connects Claude Code and Codex to the NinjaOne RMM Public AP
 - `fleet-triage`: the daily check across clients.
 - `patch-review`: patch compliance and failures.
 - `device-investigation`: one device end to end.
+- `device-lifecycle`: stage, track, retire and decommission devices.
 - `script-runbook`: scripts, reboots, services and patch installs, run once and confirmed from activities.
 - `alert-hygiene`: stale and noisy alerts, with resets only on your go-ahead.
 - `client-review`: the monthly report for one client.

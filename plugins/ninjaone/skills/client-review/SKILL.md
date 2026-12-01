@@ -17,7 +17,7 @@ Goal: a factual monthly report for one client that a technician can hand to an a
    - `ninjaone_report_os_patch_installs` with `installed_after` set to the first day of the month, for what was installed.
    - `ninjaone_report_software_patches` for third-party apps.
    - Compliance: the share of devices with no failed and no pending critical OS patches. Say how you counted it.
-5. Antivirus: `ninjaone_report_antivirus_status` (devices with protection off or out of date) and `ninjaone_report_antivirus_threats`.
+5. Antivirus: `ninjaone_report_antivirus_status` (devices with protection off or out of date) and `ninjaone_report_antivirus_threats`. These cover the integrated products (Bitdefender, CrowdStrike, SentinelOne, Webroot, Malwarebytes). Compare the status row count with the device count: a device with no row has no supported AV reporting, which is not the same as clean.
 6. Backups, where the account has NinjaOne Backup: `ninjaone_list_backup_jobs` with `df: "org = <id>"` and `sf: "status = FAILED"`, then without `sf` for totals. `ninjaone_get_org_backup_usage` (backup toolset) for storage. A 404 means backup is not enabled; say "not covered", not "no failures".
 7. Disk space: `ninjaone_report_volumes` with the same `df`; flag volumes under 10 percent free.
 8. Tickets, if ticketing is enabled: `ninjaone_list_ticket_boards`, then `ninjaone_list_board_tickets` for the relevant board and keep rows whose `clientId` is this organization. Count opened and closed this month by `createTime`, and list anything still open past 14 days.

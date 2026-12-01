@@ -23,6 +23,9 @@ If a gate is shut, tell the user which setting the operator must change and stop
 - Resolve the device (`ninjaone_search_devices`) and confirm it is online with `ninjaone_get_device`. An offline device queues or fails the action.
 - Scripts and built-in actions: call `ninjaone_get_device_scripting_options` for the ids, uids and parameters valid on this device. Never invent an id. The body is `{"type": "SCRIPT", "id": <id>, "parameters": "...", "runAs": "..."}`, or `{"type": "ACTION", "uid": "<uid>"}` for a built-in action.
 - Script library details: `ninjaone_list_scripts` (needs the `policies` toolset).
+- Parameters are a single string, and NinjaOne refuses any of `& | ; $ > < ` !` in them. Check before you send; if the user's value needs one, the script must take it another way (a custom field, for example).
+- Never run a custom script that reboots. Use `ninjaone_reboot_device`, which the agent handles properly.
+- Match the script to the device OS. NinjaOne does not convert line endings, so a script written for another OS may fail.
 - Services: find the exact service with `ninjaone_list_device_services`, then `ninjaone_run_windows_service_control`.
 - Reboot: `ninjaone_reboot_device` with `mode` `NORMAL` (users may save work) or `FORCED`.
 - Patches: `ninjaone_apply_os_patches` or `ninjaone_apply_software_patches` install approved patches now; an OS install may reboot by policy.

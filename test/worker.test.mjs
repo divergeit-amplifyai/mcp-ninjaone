@@ -112,6 +112,8 @@ test('Worker reads the docs resource without a file system', async () => {
   const tips = await (await w.post(rpc('resources/read', { uri: 'ninjaone://docs/api-tips' }), { authorization: `Bearer ${GOOD_TOKEN}` })).json();
   assert.equal(tips.result.contents[0].mimeType, 'text/markdown');
   assert.ok(tips.result.contents[0].text.length > 1000);
+  const platform = await (await w.post(rpc('resources/read', { uri: 'ninjaone://docs/platform-notes' }), { authorization: `Bearer ${GOOD_TOKEN}` })).json();
+  assert.match(platform.result.contents[0].text, /Device lifecycle/);
   await w.settle();
 });
 
