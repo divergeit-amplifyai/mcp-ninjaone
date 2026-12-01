@@ -7,7 +7,7 @@
     "name": "Patrick King",
     "url": "https://github.com/patrickking67"
   },
-  "homepage": "https://divergeitamplifyai.github.io/ninja-one-mcp/",
+  "homepage": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme",
   "repository": "https://github.com/divergeitamplifyai/ninja-one-mcp",
   "license": "MIT",
   "keywords": ["ninjaone", "rmm", "msp", "endpoint-management", "patching", "mcp"],
@@ -21,7 +21,7 @@
         "developerName": "Patrick King",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
-        "websiteURL": "https://divergeitamplifyai.github.io/ninja-one-mcp/",
+        "websiteURL": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme",
         "defaultPrompt": [
           "Use NinjaOne to show fleet health across every client.",
           "Use NinjaOne to list offline servers and why they need attention.",

@@ -44,6 +44,7 @@ Also:
 - **Plugin skills:** device investigation, script runbook, alert hygiene, client review, custom fields and documents, ticketing, remote deploy and API reference, for Claude Code and Codex.
 - **Platform notes:** `docs/platform-notes.md`, served as `ninjaone://docs/platform-notes`: script limits, custom field inheritance and CLI, device lifecycle, knowledge base, integrations, and what has no API. A `device-lifecycle` skill, and the script, custom field and client review skills use these rules.
 - `ACCESSIBILITY.md`.
+- **Generated README visuals:** a NinjaOne-branded banner, a tools-by-toolset chart and a gates diagram, in light and dark, built from the server by `npm run gen` and drift-checked. `docs/README.md` indexes all documentation.
 - **Server icon on every lane:** `serverInfo.icons` carries the NinjaOne mark as an SVG data URI, so stdio, the `.mcpb`, the plugin, Azure and Cloudflare all advertise the same icon with no network fetch. The plugin, `.mcpb`, site favicon, header mark and social card use the same mark.
 
 ### Changed
@@ -57,6 +58,10 @@ Also:
 - `@modelcontextprotocol/ext-apps` 2.0.4 for the view runtime; `jose` 6.2.17 and `wrangler` 4.160.0 added.
 - STANDARD.md 1.1, CHECKLIST.md, LANES.md and README.template.md from the standards kit; the README follows the template with exact tool counts.
 - `.azure/`, `.dev.vars` and `wrangler.local.jsonc` are ignored.
+
+### Removed
+
+- **The GitHub Pages website** and its workflow. The README is the home page; `homepage` in the plugin, marketplace and `.mcpb` manifests now points at it.
 
 ## [0.1.0] - 2026-11-23
 

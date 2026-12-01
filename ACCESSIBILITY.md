@@ -5,20 +5,20 @@ time pressure. Anyone should be able to install it, read its docs and results,
 and contribute to it, whether they use a keyboard, a screen reader, zoom, high
 contrast or voice control.
 
-This document covers the parts people see: the project site, the interactive
-views some MCP clients render, the text the server returns, and the docs. It
+This document covers the parts people see: the interactive views some MCP
+clients render, the README and its charts, the text the server returns, and the docs. It
 says what we aim for, what we have checked, what we know is missing, and how
 to tell us about a barrier.
 
 ## Priorities
 
-We aim for WCAG 2.2 level AA on the site and the views. That is a goal, not a
+We aim for WCAG 2.2 level AA in the views and the generated charts. That is a goal, not a
 claim: no formal evaluation has been done, and we will not claim conformance
 until one is, with its scope, date, method and evaluator stated here.
 
 What we put first:
 
-- **Keyboard.** Every control on the site and in the views works without a
+- **Keyboard.** Every control in the views works without a
   mouse, in a sensible order, with a visible focus ring.
 - **Screen readers.** Real headings, labelled controls, tables with header
   cells, and decorative images hidden from assistive technology.
@@ -33,7 +33,7 @@ What we put first:
 
 ## Contributor expectations
 
-For any change people will see (site, views, tool output, docs):
+For any change people will see (views, charts, tool output, docs):
 
 - Use semantic HTML first. Add ARIA only where no native element fits.
 - Check the change with the keyboard alone, and in both light and dark themes.
@@ -57,7 +57,7 @@ say so in any channel you can reach us on and we will open the issue for you.
 
 Useful details, all optional:
 
-- what you were trying to do, and where (site page, view name, tool name);
+- what you were trying to do, and where (document, view name, tool name);
 - what happened, and what you expected;
 - browser or MCP client, operating system, and any assistive technology;
 - a screenshot or recording, if you want to share one.
@@ -71,7 +71,7 @@ Maintainers set severity during triage. You do not need to.
 
 | Severity | Meaning | Example |
 |---|---|---|
-| Blocker | A task cannot be done at all with assistive technology or the keyboard. | The install tabs on the site cannot be opened by keyboard. |
+| Blocker | A task cannot be done at all with assistive technology or the keyboard. | The Reset button in the alerts view cannot be reached by keyboard. |
 | Major | A task can be done only with a lot of extra effort or help. | A view table has no header cells, so a screen reader reads a grid of numbers. |
 | Minor | The task works but is harder or confusing. | A focus ring is faint in dark mode. |
 
@@ -96,13 +96,13 @@ changelog entry for that release.
 
 ## Supported environments
 
-Nothing has been formally tested yet. What the site is built with today: a
-skip link, visible focus rings, light and dark themes that follow the system
-setting, and reduced motion when the system asks for it. Tool results are
-plain text and JSON, readable by any MCP client.
+Nothing has been formally tested yet. The README charts are SVG files with a
+title, a text description and a light and a dark version, and their alt text
+states the numbers they show. Tool results are plain text and JSON, readable
+by any MCP client.
 
 Not yet checked: screen readers (VoiceOver, NVDA, JAWS), keyboard-only use
-across every page, zoom and reflow, Windows high contrast mode, mobile
+in every view, zoom and reflow, Windows high contrast mode, mobile
 browsers with assistive technology, and the views as rendered inside each MCP
 client. Views run in the client's own frame, so their accessibility also
 depends on that client. As we check each one, we will list it here with the
@@ -112,10 +112,8 @@ date and versions.
 
 - The views have not been checked with a screen reader. Use the same tool
   without the view for plain text results.
-- The site's tool catalog is a long list. Search and filters help, but
-  reaching a tool by keyboard can take many steps.
-- The README and site screenshots have no long descriptions. The text around
-  each one says the same thing.
+- The tool catalog (docs/TOOLS.md) is one long table. Use your browser's
+  find, or ask the agent for a tool by what it does.
 
 ## Feedback and improvements
 

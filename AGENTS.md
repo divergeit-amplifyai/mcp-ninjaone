@@ -50,7 +50,6 @@ src/
 spec/              NinjaOne OpenAPI spec (source of truth)
 scripts/           conformance, coverage, catalog, generators, bundle, pack
 plugins/ninjaone/  The NinjaOne plugin (Claude Code and Codex) and the committed bundle
-site/              GitHub Pages site
 test/              harness.mjs (loopback NinjaOne mock), server, unit, http, worker and theme tests
 infra/, azure.yaml Azure Container Apps lane (Bicep, azd); Dockerfile builds the image
 wrangler.jsonc     Cloudflare Workers lane (staging and production)

@@ -134,7 +134,7 @@ test('env file: only NINJAONE_ keys, quotes stripped, environment wins, loose pe
   assert.equal(applyEnvFile({ NINJAONE_ENV_FILE: 'none' }), undefined);
 });
 
-test('icon: serverInfo carries the same SVG as the plugin, bundle and site assets', () => {
+test('icon: serverInfo carries the same SVG as the plugin asset', () => {
   assert.equal(SERVER_ICONS.length, 1);
   const [icon] = SERVER_ICONS;
   assert.equal(icon.mimeType, 'image/svg+xml');
@@ -142,5 +142,4 @@ test('icon: serverInfo carries the same SVG as the plugin, bundle and site asset
   assert.ok(icon.src.startsWith(prefix));
   const svg = Buffer.from(icon.src.slice(prefix.length), 'base64').toString('utf8');
   assert.equal(svg, readFileSync(new URL('../plugins/ninjaone/assets/icon.svg', import.meta.url), 'utf8'));
-  assert.equal(svg, readFileSync(new URL('../site/assets/favicon.svg', import.meta.url), 'utf8'));
 });
