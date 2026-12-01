@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Inline llms.txt (the NinjaOne docs index) into a TypeScript module, so the
-// ninjaone://docs/llms.txt resource works on every lane, including the
+// Inline llms.txt (the NinjaOne docs index) and docs/api-tips.md into a
+// TypeScript module, so the ninjaone://docs/llms.txt and
+// ninjaone://docs/api-tips resources work on every lane, including the
 // Cloudflare Worker, which has no file system to read it from.
 //
 // Usage: node scripts/gen-docs.mjs [--check]
@@ -14,8 +15,10 @@ const OUT = join(ROOT, 'src', 'generated', 'llms.ts');
 const CHECK = process.argv.includes('--check');
 
 const text = readFileSync(join(ROOT, 'llms.txt'), 'utf8');
-const content = `// GENERATED FILE: do not edit. Regenerate with \`npm run gen:docs\` after changing llms.txt.
+const tips = readFileSync(join(ROOT, 'docs', 'api-tips.md'), 'utf8');
+const content = `// GENERATED FILE: do not edit. Regenerate with \`npm run gen:docs\` after changing llms.txt or docs/api-tips.md.
 export const LLMS_TXT = ${JSON.stringify(text)};
+export const API_TIPS = ${JSON.stringify(tips)};
 `;
 
 const current = existsSync(OUT) ? readFileSync(OUT, 'utf8') : null;

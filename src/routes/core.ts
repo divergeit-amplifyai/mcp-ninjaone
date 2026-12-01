@@ -492,7 +492,7 @@ export const CORE_ROUTES: readonly Route[] = [
     method: 'PUT',
     path: '/v2/device/{id}/maintenance',
     ops: ['updateDeviceMaintenance'],
-    description: `Schedule a maintenance window on one device, suppressing alerts, patching, AV scans or tasks between start and end (epoch seconds). Undo with ${P}_cancel_device_maintenance.`,
+    description: `Schedule a maintenance window on one device, suppressing alerts, patching, AV scans or tasks between start and end (ISO-8601 date-time or epoch milliseconds; prefer ISO-8601). Undo with ${P}_cancel_device_maintenance.`,
     scope: { kind: 'device', param: 'id' },
     params: { device_id: deviceId },
     body: { shape: 'object', op: 'updateDeviceMaintenance' },

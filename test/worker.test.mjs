@@ -109,5 +109,38 @@ test('Worker reads the docs resource without a file system', async () => {
   const res = await (await w.post(rpc('resources/read', { uri: 'ninjaone://docs/llms.txt' }), { authorization: `Bearer ${GOOD_TOKEN}` })).json();
   assert.match(res.result.contents[0].text, /NinjaOne/);
   assert.doesNotMatch(res.result.contents[0].text, /not bundled/);
+  const tips = await (await w.post(rpc('resources/read', { uri: 'ninjaone://docs/api-tips' }), { authorization: `Bearer ${GOOD_TOKEN}` })).json();
+  assert.equal(tips.result.contents[0].mimeType, 'text/markdown');
+  assert.ok(tips.result.contents[0].text.length > 1000);
+  await w.settle();
+});
+
+test('access Worker RBAC: groups from the Access token cap the tier', async () => {
+  const keys = await makeKeys();
+  const w = harness(
+    {
+      MCP_HTTP_AUTH: 'access',
+      MCP_ACCESS_TEAM_DOMAIN: 'testteam.cloudflareaccess.com',
+      MCP_ACCESS_AUD: AUD,
+      MCP_RBAC_WRITE_ROLE: 'ninjaone-operators',
+      MCP_RBAC_DESTRUCTIVE_ROLE: 'ninjaone-admins',
+      NINJAONE_MODE: 'write',
+      NINJAONE_ALLOW_DESTRUCTIVE: 'true',
+    },
+    { keyFactory: keys.keyFactory },
+  );
+  const as = async (claims) => {
+    const res = await w.post(rpc('tools/call', { name: 'ninjaone_status_gate', arguments: {} }), {
+      'cf-access-jwt-assertion': await keys.sign({ iss: TEAM, aud: [AUD], email: 'person@test.invalid', sub: 'user-1', ...claims }),
+    });
+    assert.equal(res.status, 200);
+    return JSON.parse(toolText(await res.json()));
+  };
+  // No read role set: an unmapped caller still connects, read only.
+  assert.equal((await as({})).caller_tier, 'read');
+  assert.equal((await as({ groups: ['ninjaone-operators'] })).caller_tier, 'write');
+  const admin = await as({ custom: { groups: ['ninjaone-admins'] } });
+  assert.equal(admin.caller_tier, 'destructive');
+  assert.equal(admin.destructive_tools_runnable, true);
   await w.settle();
 });

@@ -3,10 +3,11 @@
  *
  *  - ninjaone://docs/llms.txt         NinjaOne public docs index (llms.txt, inlined at build time)
  *  - ninjaone://docs/device-filters   the df syntax, condensed
+ *  - ninjaone://docs/api-tips         how the NinjaOne API behaves: auth, ids, paging, time, errors (docs/api-tips.md)
  */
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { LLMS_TXT } from '../generated/llms.js';
+import { API_TIPS, LLMS_TXT } from '../generated/llms.js';
 
 export const DEVICE_FILTERS = `# NinjaOne device filters (df)
 
@@ -44,5 +45,14 @@ export function registerResources(server: McpServer): void {
     'ninjaone://docs/device-filters',
     { description: 'NinjaOne device filter (df) syntax with examples.', mimeType: 'text/markdown' },
     async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: DEVICE_FILTERS }] }),
+  );
+  server.registerResource(
+    'ninjaone_api_tips',
+    'ninjaone://docs/api-tips',
+    {
+      description: 'NinjaOne API reference tips: scopes, regions, ids, paging, query reports, time units, custom fields, activities, errors and pitfalls. Read before using the passthrough or when a result looks wrong.',
+      mimeType: 'text/markdown',
+    },
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: API_TIPS }] }),
   );
 }

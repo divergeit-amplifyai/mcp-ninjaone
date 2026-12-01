@@ -44,7 +44,7 @@ export const INSTRUCTIONS = [
   '',
   'Prompts: fleet_triage, patch_review, device_triage and setup_check run the common workflows.',
   '',
-  'Docs: the ninjaone://docs/llms.txt resource indexes NinjaOne\'s public API and help documentation. Every error ends with a "Next step:" line; follow it rather than retrying unchanged.',
+  'Docs: read ninjaone://docs/api-tips before using the passthrough or when a result looks wrong (ids, paging, time units, errors); ninjaone://docs/device-filters has the df syntax; ninjaone://docs/llms.txt indexes NinjaOne\'s public API and help documentation. Every error ends with a "Next step:" line; follow it rather than retrying unchanged.',
 ].join('\n');
 
 /** Which lane this server instance answers on. Reported by status_server. */
