@@ -194,8 +194,10 @@ Only `NINJAONE_*` keys are read, the environment always wins over the file, and 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolsets-dark.svg">
-  <img src="docs/assets/toolsets-light.svg" alt="Tools per toolset, split into read, write and destructive. The full numbers are in the toolset table below." width="880">
+  <img src="docs/assets/toolsets-light.svg" alt="Bar chart of tools per toolset, split into read, write and destructive. The same per-kind counts are in the toolset table in docs/TOOLS.md." width="880">
 </picture>
+
+The chart's read, write and destructive counts for each toolset are in the [toolset table in docs/TOOLS.md](docs/TOOLS.md).
 
 ### Diagnostics (3)
 

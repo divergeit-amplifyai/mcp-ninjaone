@@ -18,7 +18,7 @@ export const THEMES = {
     line: '#D5DEE5',
     off: '#E4EAEE',
     read: '#053856',
-    write: '#A86F00',
+    write: '#9C6700',
     destructive: '#B42318',
   },
   dark: {
