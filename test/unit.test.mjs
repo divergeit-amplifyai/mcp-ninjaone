@@ -10,6 +10,8 @@ import { redact, registerSecret } from '../dist/redact.js';
 import { parseToolsets, DEFAULT_TOOLSETS } from '../dist/toolsets.js';
 import { annotationsFor } from '../dist/spec.js';
 import { ALL_ROUTES } from '../dist/routes/index.js';
+import { SERVER_ICONS } from '../dist/icon.js';
+import { readFileSync } from 'node:fs';
 
 test('config: no region and no base URL is a missing variable, not a default', () => {
   const c = loadConfig({ NINJAONE_CLIENT_ID: 'a', NINJAONE_CLIENT_SECRET: 'b' });
@@ -130,4 +132,15 @@ test('env file: only NINJAONE_ keys, quotes stripped, environment wins, loose pe
   assert.deepEqual(result.loaded, ['NINJAONE_CLIENT_ID']);
   assert.equal(env.NINJAONE_REGION, 'us');
   assert.equal(applyEnvFile({ NINJAONE_ENV_FILE: 'none' }), undefined);
+});
+
+test('icon: serverInfo carries the same SVG as the plugin, bundle and site assets', () => {
+  assert.equal(SERVER_ICONS.length, 1);
+  const [icon] = SERVER_ICONS;
+  assert.equal(icon.mimeType, 'image/svg+xml');
+  const prefix = 'data:image/svg+xml;base64,';
+  assert.ok(icon.src.startsWith(prefix));
+  const svg = Buffer.from(icon.src.slice(prefix.length), 'base64').toString('utf8');
+  assert.equal(svg, readFileSync(new URL('../plugins/ninjaone/assets/icon.svg', import.meta.url), 'utf8'));
+  assert.equal(svg, readFileSync(new URL('../site/assets/favicon.svg', import.meta.url), 'utf8'));
 });

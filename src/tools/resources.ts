@@ -1,28 +1,14 @@
 /**
  * MCP resources: reference material an agent can read without a tool call.
  *
- *  - ninjaone://docs/llms.txt         NinjaOne public docs index (bundled llms.txt)
+ *  - ninjaone://docs/llms.txt         NinjaOne public docs index (llms.txt, inlined at build time)
  *  - ninjaone://docs/device-filters   the df syntax, condensed
+ *  - ninjaone://docs/platform-notes   platform rules behind the API: scripts, custom fields, lifecycle, docs, integrations
+ *  - ninjaone://docs/api-tips         how the NinjaOne API behaves: auth, ids, paging, time, errors (docs/api-tips.md)
  */
 
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-
-const HERE = dirname(fileURLToPath(import.meta.url));
-
-/** The file next to this module, in the package root (dist/tools/../..), or beside a single-file bundle. */
-function bundled(file: string): string {
-  for (const dir of [join(HERE, '..', '..'), HERE, join(HERE, '..')]) {
-    try {
-      return readFileSync(join(dir, file), 'utf8');
-    } catch {
-      // try the next location
-    }
-  }
-  return `${file} is not bundled with this install. See https://github.com/patrickking67/ninja-one-mcp/blob/main/${file}`;
-}
+import { API_TIPS, LLMS_TXT, PLATFORM_NOTES } from '../generated/llms.js';
 
 export const DEVICE_FILTERS = `# NinjaOne device filters (df)
 
@@ -53,12 +39,31 @@ export function registerResources(server: McpServer): void {
     'ninjaone_docs_index',
     'ninjaone://docs/llms.txt',
     { description: 'Index of NinjaOne public API and help documentation (llms.txt format).', mimeType: 'text/markdown' },
-    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: bundled('llms.txt') }] }),
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: LLMS_TXT }] }),
   );
   server.registerResource(
     'ninjaone_device_filters',
     'ninjaone://docs/device-filters',
     { description: 'NinjaOne device filter (df) syntax with examples.', mimeType: 'text/markdown' },
     async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: DEVICE_FILTERS }] }),
+  );
+  server.registerResource(
+    'ninjaone_api_tips',
+    'ninjaone://docs/api-tips',
+    {
+      description: 'NinjaOne API reference tips: scopes, regions, ids, paging, query reports, time units, custom fields, activities, errors and pitfalls. Read before using the passthrough or when a result looks wrong.',
+      mimeType: 'text/markdown',
+    },
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: API_TIPS }] }),
+  );
+  server.registerResource(
+    'ninjaone_platform_notes',
+    'ninjaone://docs/platform-notes',
+    {
+      description:
+        'NinjaOne platform rules behind the API: script limits, custom field inheritance and CLI, device lifecycle states, knowledge base archiving, integrations (antivirus, IT Glue, PSA, Intune, vulnerability imports) and what has no API.',
+      mimeType: 'text/markdown',
+    },
+    async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: PLATFORM_NOTES }] }),
   );
 }

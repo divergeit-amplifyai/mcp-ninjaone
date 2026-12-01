@@ -11,7 +11,7 @@
   --read: #2E5B87;
   --write: #8F6208;
   --destructive: #B42318;
-  --focus: #2E5B87;
+  --focus: #053856;
 
   --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -35,7 +35,7 @@
     --read: #86AEDA;
     --write: #DDA846;
     --destructive: #F2806F;
-    --focus: #86AEDA;
+    --focus: #04FF88;
     color-scheme: dark;
   }
 }
@@ -50,7 +50,7 @@
   --read: #86AEDA;
   --write: #DDA846;
   --destructive: #F2806F;
-  --focus: #86AEDA;
+  --focus: #04FF88;
   color-scheme: dark;
 }
 
@@ -108,8 +108,7 @@ ul, ol { list-style: none; }
 .top.scrolled { border-bottom-color: var(--line); }
 .top-row { display: flex; align-items: center; gap: 24px; height: 60px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
-.mark { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.25; }
-.mark .on { fill: currentColor; stroke: none; }
+.mark { width: 24px; height: 24px; flex: none; }
 .nav { display: flex; gap: 22px; margin-left: auto; font-size: 0.9375rem; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover { color: var(--ink); }

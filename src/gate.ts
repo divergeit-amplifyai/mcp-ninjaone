@@ -34,6 +34,12 @@ export const confirmParam = z
 /** The refusal for a tool of this kind under this configuration, or undefined when it may run. */
 export function gateRefusal(kind: ToolKind, tool: string, config: Config): GateError | undefined {
   if (kind === 'read') return undefined;
+  if (config.callerTier === 'read' || (kind === 'destructive' && config.callerTier === 'write')) {
+    return new GateError(
+      `${tool} is a ${kind} tool and your role on this deployment allows ${config.callerTier} tools only. Nothing was sent.`,
+      'Ask the deployment owner to grant you the role mapped to this tier (MCP_RBAC_WRITE_ROLE or MCP_RBAC_DESTRUCTIVE_ROLE), then reconnect. Do not retry until then.',
+    );
+  }
   if (!config.writeMode) {
     return new GateError(
       `${tool} changes live data and this server is in read mode. Nothing was sent.`,
@@ -72,9 +78,10 @@ export function gateStatus(config: Config, tools: ReadonlyMap<string, ToolKind>)
     destructive_allowed: config.destructiveAllowed,
     destructive_env_var: ENV.allowDestructive,
     write_tools: byKind('write'),
-    write_tools_runnable: config.writeMode,
+    write_tools_runnable: config.writeMode && config.callerTier !== 'read',
     destructive_tools: byKind('destructive'),
-    destructive_tools_runnable: config.destructiveAllowed,
+    destructive_tools_runnable: config.writeMode && config.destructiveAllowed && (config.callerTier ?? 'destructive') === 'destructive',
+    caller_tier: config.callerTier ?? null,
     write_allowlist: config.writeAllowlist ?? null,
     write_allowlist_env_var: ENV.writeAllowlist,
     write_allowlist_unknown: unknownAllowlistEntries(config, tools),

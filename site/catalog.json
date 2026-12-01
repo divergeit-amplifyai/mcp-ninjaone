@@ -145,7 +145,7 @@
    "title": "Set Device Maintenance",
    "kind": "write",
    "toolset": "actions",
-   "description": "Schedule a maintenance window on one device, suppressing alerts, patching, AV scans or tasks between start and end (epoch seconds). Undo with ninjaone_cancel_device_maintenance. Body (object) per NinjaOne updateDeviceMaintenance. Fields: disabledFeatures (\"ALERTS\"|\"PATCHING\"|\"AVSCANS\"|\"TASKS\"[]), start (number), end (number), reasonMessage (string). Needs NINJAONE_MODE=write and confirm: true."
+   "description": "Schedule a maintenance window on one device, suppressing alerts, patching, AV scans or tasks between start and end (ISO-8601 date-time or epoch milliseconds; prefer ISO-8601). Undo with ninjaone_cancel_device_maintenance. Body (object) per NinjaOne updateDeviceMaintenance. Fields: disabledFeatures (\"ALERTS\"|\"PATCHING\"|\"AVSCANS\"|\"TASKS\"[]), start (number), end (number), reasonMessage (string). Needs NINJAONE_MODE=write and confirm: true."
   },
   {
    "name": "ninjaone_set_device_owner",

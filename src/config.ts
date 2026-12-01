@@ -31,6 +31,11 @@ export interface Config {
   writeMode: boolean;
   /** Second gate: `NINJAONE_ALLOW_DESTRUCTIVE=true`, on top of write mode. */
   destructiveAllowed: boolean;
+  /**
+   * Remote lanes with RBAC: the most this caller's role allows. Set per request
+   * by src/remote/handler.ts, never from the environment. Unset means no cap.
+   */
+  callerTier?: 'read' | 'write' | 'destructive' | undefined;
   /** Optional narrowing of the write surface to these tool names. */
   writeAllowlist: string[] | undefined;
   maxConcurrency: number;
@@ -38,6 +43,8 @@ export interface Config {
   toolsets: Set<Toolset>;
   /** The credentials file, when one was found (set by the entry point). */
   envFile?: EnvFileResult | undefined;
+  /** Where a stdio process looks for the credentials file (set by the stdio entry point; unset on remote lanes). */
+  envFilePath?: string | undefined;
   /** Required variables that are not set. */
   missing: string[];
   /** Values that are set but not usable, each naming the variable. */
