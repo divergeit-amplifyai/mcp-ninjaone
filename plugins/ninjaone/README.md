@@ -51,6 +51,6 @@ Create an API client in NinjaOne under Administration > Apps > API:
 - Grant: Client Credentials.
 - Scopes: grant only what you need. `monitoring` reads, `management` makes changes, `control` runs scripts and remote actions.
 
-The full setup guide, configuration reference and tool catalog are at https://divergeitamplifyai.github.io/ninja-one-mcp/.
+The full setup guide and configuration reference are in the [repository README](https://github.com/divergeitamplifyai/ninja-one-mcp#readme), and every tool is in [docs/TOOLS.md](https://github.com/divergeitamplifyai/ninja-one-mcp/blob/main/docs/TOOLS.md).
 
 Independent open-source project by Patrick King, MIT licensed. Not affiliated with or endorsed by NinjaOne.
