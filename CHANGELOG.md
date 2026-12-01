@@ -39,9 +39,16 @@ Also:
 - **Deploy workflows:** manual, environment-gated `deploy-azure.yml` (OpenID Connect) and `deploy-cloudflare.yml`, off until `DEPLOY_AZURE_ENABLED` or `DEPLOY_CLOUDFLARE_ENABLED` is `true`, each ending with a smoke test.
 - `npm run check:remote` (lane checks) is part of `npm run check`.
 - The plugin and the `.mcpb` carry `mutations.json` beside the bundled server.
+- **Per-caller RBAC on the remote lanes:** `MCP_RBAC_READ_ROLE`, `MCP_RBAC_WRITE_ROLE` and `MCP_RBAC_DESTRUCTIVE_ROLE` map Entra app roles or Cloudflare Access groups to a tier. A caller never exceeds the deployment's gates; `ninjaone_status_gate` reports `caller_tier`. `infra/scripts/entra-app.sh` creates the `NinjaOne.Read`, `NinjaOne.Write` and `NinjaOne.Destructive` app roles, and Bicep and both deploy workflows pass the settings through.
+- **API reference tips:** `docs/api-tips.md`, served as `ninjaone://docs/api-tips` on every lane.
+- **Plugin skills:** device investigation, script runbook, alert hygiene, client review, custom fields and documents, ticketing, remote deploy and API reference, for Claude Code and Codex.
+- `ACCESSIBILITY.md`.
 - **Server icon on every lane:** `serverInfo.icons` carries the NinjaOne mark as an SVG data URI, so stdio, the `.mcpb`, the plugin, Azure and Cloudflare all advertise the same icon with no network fetch. The plugin, `.mcpb`, site favicon, header mark and social card use the same mark.
 
 ### Changed
+
+- `ninjaone_set_device_maintenance` now documents `start` and `end` as ISO-8601 or epoch milliseconds, as the spec says (it said epoch seconds).
+- Site focus rings use the NinjaOne navy and green; the Codex plugin brand color is NinjaOne navy.
 
 - The repository moved to `divergeitamplifyai/ninja-one-mcp`. Links, the website address and the default image (`ghcr.io/divergeitamplifyai/ninja-one-mcp`) follow it.
 - Views use the shared `THEME_CSS` (host variables first, no network fonts).

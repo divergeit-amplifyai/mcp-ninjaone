@@ -265,7 +265,7 @@ npm run pack:mcpb      # build/ninja-one-mcp.mcpb
 
 Tests use `node:test` against loopback mocks only. The NinjaOne mock reproduces the API's dangerous behaviors, such as a policy PUT that replaces everything and a POST that fails after it may have applied, so a tool that would cause damage fails a test, not a tenant. Each tool is declared once as a route and goes through one engine (gate, scope, request, `before`, dry run, send, `after`, shape); [docs/DESIGN.md](docs/DESIGN.md) explains the decisions.
 
-Standard and review checklist: [STANDARD.md](STANDARD.md), [CHECKLIST.md](CHECKLIST.md). Agent instructions: [AGENTS.md](AGENTS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+Standard and review checklist: [STANDARD.md](STANDARD.md), [CHECKLIST.md](CHECKLIST.md). Agent instructions: [AGENTS.md](AGENTS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## Security
 
