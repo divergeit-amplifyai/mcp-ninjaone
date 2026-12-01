@@ -5,18 +5,19 @@ description: Daily NinjaOne fleet triage across every client - offline devices, 
 
 # Fleet triage
 
-Goal: a short, ranked list of what needs a technician today. Each item gets the evidence behind it and the next action.
+Goal: a short, ranked list of what needs a technician today. Each item gets the evidence behind it and the next action. Read only.
 
 ## Steps
 
-1. Call `ninjaone_report_fleet_health`. It reads every organization in scope. Note failed rows and say which clients could not be read.
-2. Rank organizations by offline servers first, then failed patches, AV threats, active alerts and the share of devices offline.
+1. Call `ninjaone_report_fleet_health`. It reads every organization in scope (the first 100 unless you pass `max_orgs`). Note failed rows and say which clients could not be read. If it warns that only some organizations were read, say so.
+2. Rank organizations by offline devices first, then failed OS patches, AV threats, active alerts and the share of devices offline.
 3. For the top three organizations, drill in:
-   - `ninjaone_list_devices` with `df: "org = <id> AND offline"` and `fields: ["id","systemName","nodeClass","lastContact"]` gives what is down and since when.
+   - `ninjaone_list_devices` with `df: "org = <id> AND offline"` and `fields: ["id","systemName","nodeClass","lastContact"]` gives what is down and since when. Servers first: add `AND class in (WINDOWS_SERVER,LINUX_SERVER,MAC_SERVER)` for a server-only view.
    - `ninjaone_list_alerts` with `df: "org = <id>"` gives what is alerting.
+   - `ninjaone_report_device_health` with `df: "org = <id>"` and `health: "UNHEALTHY"` gives the reasons a device is unhealthy.
    - `ninjaone_report_antivirus_threats` with the same `df`, if threats are above zero.
-4. Servers matter more than workstations. A device offline for more than 24 hours is likely down, not asleep.
-5. For any single device the user picks, use `ninjaone_get_device_profile`.
+4. Servers matter more than workstations. A device offline for more than 24 hours is likely down, not asleep. `lastContact` is epoch seconds; convert it before you show it.
+5. For any single device the user picks, use the `device-investigation` skill.
 
 ## Output
 

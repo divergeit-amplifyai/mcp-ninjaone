@@ -13,7 +13,8 @@ description: Review NinjaOne patch status - pending, failed and rejected OS and 
    - `ninjaone_report_software_patches` for third-party applications.
    - Follow `next_cursor` until `has_more` is false, or say the numbers are partial.
 3. Group the failures by patch (KB or product) and by device. A patch failing on many devices points to the patch. Many patches failing on one device point to the device: check disk space with `ninjaone_list_device_volumes` and reboot state with `ninjaone_get_device_profile`.
-4. For history, use `ninjaone_report_os_patch_installs` with `installed_after`.
+4. For history, use `ninjaone_report_os_patch_installs` and `ninjaone_report_software_patch_installs` with `installed_after` (`YYYY-MM-DD`).
+5. For critical OS patches only, pass `severity: "CRITICAL"` to `ninjaone_report_os_patches`.
 
 ## Output
 
@@ -24,6 +25,7 @@ description: Review NinjaOne patch status - pending, failed and rejected OS and 
 
 ## Acting on it
 
-- `ninjaone_run_os_patch_scan` (write) refreshes the status of one device.
-- `ninjaone_apply_os_patches` is destructive. It installs patches now and may reboot the device by policy.
+- `ninjaone_run_os_patch_scan` and `ninjaone_run_software_patch_scan` (write) refresh the status of one device.
+- `ninjaone_apply_os_patches` and `ninjaone_apply_software_patches` are destructive. They install approved patches now, and an OS patch install may reboot the device by policy. They are never retried.
 - State the device, the patches and the reboot risk. Get an explicit go-ahead before applying, one device at a time.
+- Confirm the outcome with `ninjaone_list_device_activities` (activity type `PATCH_MANAGEMENT` or `SOFTWARE_PATCH_MANAGEMENT`), then `ninjaone_list_device_os_patches`. Do not apply again because the first call looked slow. See the `script-runbook` skill.

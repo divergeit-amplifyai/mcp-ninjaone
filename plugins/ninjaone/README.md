@@ -1,11 +1,19 @@
 # NinjaOne plugin
 
-The NinjaOne plugin connects Claude Code and Codex to the NinjaOne RMM Public API v2. It bundles the [ninja-one-mcp](https://github.com/divergeitamplifyai/ninja-one-mcp) server as one self-contained file, so there is nothing else to install. It also ships four skills:
+The NinjaOne plugin connects Claude Code and Codex to the NinjaOne RMM Public API v2. It bundles the [ninja-one-mcp](https://github.com/divergeitamplifyai/ninja-one-mcp) server as one self-contained file, so there is nothing else to install. It also ships these skills:
 
 - `ninjaone`: how to work with the tools.
 - `ninjaone-setup`: connecting and troubleshooting.
 - `fleet-triage`: the daily check across clients.
 - `patch-review`: patch compliance and failures.
+- `device-investigation`: one device end to end.
+- `script-runbook`: scripts, reboots, services and patch installs, run once and confirmed from activities.
+- `alert-hygiene`: stale and noisy alerts, with resets only on your go-ahead.
+- `client-review`: the monthly report for one client.
+- `custom-fields-docs`: reading and updating custom fields and documents; secure values are never requested.
+- `ticketing-workflow`: ticket search, triage, notes and updates.
+- `remote-deploy`: hosting the server on Azure or Cloudflare, with per-caller roles.
+- `api-reference`: how the API works, and the gated passthrough for anything without a tool.
 
 It is read-only by default. Writes need write mode, and destructive actions need a second switch. Every change takes `confirm: true`.
 

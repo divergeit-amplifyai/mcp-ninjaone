@@ -45,10 +45,15 @@ Use whichever the host supports:
 
 Ask for the secret to be entered in one of those places, never pasted into the conversation. Restart the client after changing configuration.
 
+The server requests only the `monitoring` scope unless `NINJAONE_SCOPES` says otherwise, for example `NINJAONE_SCOPES=monitoring,management,control`. Ask only for scopes the API client was granted.
+
+On a remote deployment (Azure or Cloudflare), credentials live in the deployment, not on the user's machine. Use the `remote-deploy` skill.
+
 ## 4. Prove it
 
 Call `ninjaone_test_connection`.
 
+- `client app not exist`: no API client with this id in that region. Check the region first.
 - `invalid client credentials`: the id or secret is wrong, or the app is not using Client Credentials.
 - `scope not allowed`: `NINJAONE_SCOPES` asks for a scope the app was not granted.
 - A 403 on a tool: that tool needs a scope the app lacks. Writes need management; scripts and remote actions need control.
