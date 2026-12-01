@@ -27,7 +27,7 @@
           "Use NinjaOne to list offline servers and why they need attention.",
           "Use NinjaOne to summarize failed patches this week."
         ],
-        "brandColor": "#3B5BDB",
+        "brandColor": "#053856",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       }
