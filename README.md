@@ -1,30 +1,25 @@
-<div align="center">
-
-<img src="plugins/ninjaone/assets/icon.png" width="88" height="88" alt="">
-
-# NinjaOne MCP server
-
-**Every NinjaOne API call. None by accident.**
-
-An MCP server that gives AI agents safe, complete access to the NinjaOne RMM Public API v2. Read only by default, with two gates for anything that changes a device.
-
-[Website](https://divergeitamplifyai.github.io/ninja-one-mcp/) · [Tool catalog](docs/TOOLS.md) · [Deploy to Azure](docs/deploy-azure.md) · [Deploy to Cloudflare](docs/deploy-cloudflare.md) · [API coverage](docs/api-coverage.md) · [Design](docs/DESIGN.md) · [NinjaOne docs index](llms.txt)
-
-[![CI](https://github.com/divergeitamplifyai/ninja-one-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/divergeitamplifyai/ninja-one-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-15201C)](LICENSE)
-![Node 22+](https://img.shields.io/badge/node-22%2B-15201C)
-![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-15201C)
-
-</div>
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="NinjaOne MCP server: every NinjaOne API call, none by accident. 315 tools, read only by default." width="880">
+</p>
 
 <p align="center">
-  <a href="https://divergeitamplifyai.github.io/ninja-one-mcp/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/site-dark.png">
-      <img src="docs/assets/site-light.png" alt="The ninja-one-mcp website: every tool as a square, lit by the two write gates" width="820">
-    </picture>
-  </a>
+  <a href="https://github.com/divergeitamplifyai/ninja-one-mcp/actions/workflows/ci.yml"><img src="https://github.com/divergeitamplifyai/ninja-one-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/divergeitamplifyai/ninja-one-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/divergeitamplifyai/ninja-one-mcp?color=053856&label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-053856" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/node-22%2B-053856" alt="Node 22 or later">
+  <img src="https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-04FF88?labelColor=053856" alt="MCP over stdio and HTTP">
 </p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="docs/TOOLS.md">Tool catalog</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="docs/deploy-azure.md">Azure</a> ·
+  <a href="docs/deploy-cloudflare.md">Cloudflare</a> ·
+  <a href="plugins/ninjaone/README.md">Plugin</a>
+</p>
+
+An MCP server that gives AI agents safe, complete access to the NinjaOne RMM Public API v2. It is read only by default, with two gates for anything that changes a device.
 
 ## What it does
 
@@ -127,7 +122,7 @@ claude plugin marketplace add divergeitamplifyai/ninja-one-mcp
 claude plugin install ninjaone@ninja-one-mcp
 ```
 
-Claude Code asks for the client id, secret, region, mode and toolsets, and keeps the secret in your system keychain. The plugin also adds four skills: working with NinjaOne, setup, fleet triage and patch review. To add only the server:
+Claude Code asks for the client id, secret, region, mode and toolsets, and keeps the secret in your system keychain. The same plugin works in Codex. It adds 13 skills; see [Skills](#skills). To add only the server:
 
 ```bash
 claude mcp add ninjaone -e NINJAONE_CLIENT_ID=your-id -e NINJAONE_CLIENT_SECRET=your-secret -e NINJAONE_REGION=us -- npx -y github:divergeitamplifyai/ninja-one-mcp
@@ -179,12 +174,10 @@ Only `NINJAONE_*` keys are read, the environment always wins over the file, and 
 
 ## Safety model
 
-```text
-                       NINJAONE_MODE=write      NINJAONE_ALLOW_DESTRUCTIVE=true
- read    154 tools  ------------ always ---------------------------------------->
- write   105 tools  --- refused ---| runs, with confirm: true ------------------>
- destr.   56 tools  --- refused -------------- refused ---| runs, confirm: true >
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gates-dark.svg">
+  <img src="docs/assets/gates-light.svg" alt="Read tools always run. Write tools need NINJAONE_MODE=write. Destructive tools also need NINJAONE_ALLOW_DESTRUCTIVE=true. Every change takes confirm: true." width="880">
+</picture>
 
 - **Read only by default.** Write tools are listed but refuse until `NINJAONE_MODE=write`. The destructive tier (deletes, reboots, scripts, patch installs, full replacements, secret-bearing downloads and raw writes) also needs `NINJAONE_ALLOW_DESTRUCTIVE=true`. A refused tool names the setting and sends nothing.
 - **Every write takes `confirm: true`**, on the call itself. Writes that touch many records return the exact request until `dry_run: false`, and writes read back and return `before` and `after`.
@@ -198,6 +191,11 @@ Only `NINJAONE_*` keys are read, the environment always wins over the file, and 
 ## Tools
 
 315 tools: 151 read, 3 interactive views, 105 write, 56 destructive. The default toolsets list 108 (78 read and views, 19 write, 11 destructive). Every tool, with its kind, is in [docs/TOOLS.md](docs/TOOLS.md).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolsets-dark.svg">
+  <img src="docs/assets/toolsets-light.svg" alt="Tools per toolset, split into read, write and destructive. The full numbers are in the toolset table below." width="880">
+</picture>
 
 ### Diagnostics (3)
 
@@ -242,7 +240,36 @@ The first seven are the default.
 | `ninjaone_reset_alert` | write | Reset one alert. |
 | `ninjaone_api_write` | destructive | Raw POST, PUT, PATCH or DELETE for endpoints without a typed tool. |
 
-Resources: `ninjaone://docs/llms.txt` (NinjaOne's public docs index) and `ninjaone://docs/device-filters` (the `df` syntax). Prompts: `fleet_triage`, `patch_review`, `device_triage`, `setup_check`.
+### Resources and prompts
+
+| Resource | What the agent reads |
+|---|---|
+| `ninjaone://docs/api-tips` | How the API behaves: scopes, regions, ids, paging, query reports, time units, errors, pitfalls. Source: [docs/api-tips.md](docs/api-tips.md). |
+| `ninjaone://docs/platform-notes` | Platform rules behind the API: script limits, custom field inheritance, device lifecycle, knowledge base, integrations, and what has no API. Source: [docs/platform-notes.md](docs/platform-notes.md). |
+| `ninjaone://docs/device-filters` | The `df` device filter syntax. |
+| `ninjaone://docs/llms.txt` | Index of NinjaOne's public API and help documentation. |
+
+All four are built into the server, so they work on every lane, including Cloudflare. Prompts: `fleet_triage`, `patch_review`, `device_triage`, `setup_check`.
+
+### Skills
+
+The [NinjaOne plugin](plugins/ninjaone/README.md) for Claude Code and Codex adds skills that encode the safe way to do common jobs:
+
+| Skill | For |
+|---|---|
+| `ninjaone` | How to work with the tools: orient, scope, change safely. |
+| `ninjaone-setup` | Connecting and troubleshooting the API client. |
+| `fleet-triage` | The daily check across every client. |
+| `patch-review` | Patch compliance and failures. |
+| `device-investigation` | One device end to end. |
+| `device-lifecycle` | Stage, track, retire and decommission devices. |
+| `script-runbook` | Scripts, reboots, services and patch installs, run once and confirmed. |
+| `alert-hygiene` | Stale and noisy alerts. |
+| `client-review` | The monthly report for one client. |
+| `custom-fields-docs` | Custom fields and documents. |
+| `ticketing-workflow` | Ticket search, triage, notes and updates. |
+| `remote-deploy` | Hosting on Azure or Cloudflare with per-caller roles. |
+| `api-reference` | How the API works, and the passthrough for anything without a tool. |
 
 ## Remote hosting
 
@@ -251,7 +278,11 @@ The same server runs as a shared remote MCP endpoint, read only by default:
 - **Azure Container Apps**, Entra ID sign-in, NinjaOne client id and secret in Key Vault: [docs/deploy-azure.md](docs/deploy-azure.md).
 - **Cloudflare Workers**, Cloudflare Access or a bearer token: [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 
-Every caller acts as the deployment's one NinjaOne API client, so use a `monitoring`-only client and `NINJAONE_ALLOWED_ORG_IDS` where you can. Both deploy workflows are manual and off until `DEPLOY_AZURE_ENABLED` or `DEPLOY_CLOUDFLARE_ENABLED` is set. Lane rules: [LANES.md](LANES.md).
+Every caller acts as the deployment's one NinjaOne API client, so use a `monitoring`-only client and `NINJAONE_ALLOWED_ORG_IDS` where you can.
+
+**Per-caller roles.** Set `MCP_RBAC_READ_ROLE`, `MCP_RBAC_WRITE_ROLE` and `MCP_RBAC_DESTRUCTIVE_ROLE` to map Entra app roles (Azure) or Access groups (Cloudflare) to a tier. A caller's role can only narrow the deployment's gates, never widen them, and `ninjaone_status_gate` reports the caller's tier. `infra/scripts/entra-app.sh` creates the `NinjaOne.Read`, `NinjaOne.Write` and `NinjaOne.Destructive` app roles for you.
+
+Both deploy workflows are manual and off until `DEPLOY_AZURE_ENABLED` or `DEPLOY_CLOUDFLARE_ENABLED` is set. Lane rules: [LANES.md](LANES.md).
 
 ## Development
 
@@ -265,7 +296,9 @@ npm run pack:mcpb      # build/ninja-one-mcp.mcpb
 
 Tests use `node:test` against loopback mocks only. The NinjaOne mock reproduces the API's dangerous behaviors, such as a policy PUT that replaces everything and a POST that fails after it may have applied, so a tool that would cause damage fails a test, not a tenant. Each tool is declared once as a route and goes through one engine (gate, scope, request, `before`, dry run, send, `after`, shape); [docs/DESIGN.md](docs/DESIGN.md) explains the decisions.
 
-Standard and review checklist: [STANDARD.md](STANDARD.md), [CHECKLIST.md](CHECKLIST.md). Agent instructions: [AGENTS.md](AGENTS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md).
+The banner, toolset chart and gates diagram in this README are generated from the built server by `npm run gen` ([scripts/visuals.mjs](scripts/visuals.mjs)), and `npm run check` fails if they drift.
+
+Standard and review checklist: [STANDARD.md](STANDARD.md), [CHECKLIST.md](CHECKLIST.md). Agent instructions: [AGENTS.md](AGENTS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md). All documentation: [docs/README.md](docs/README.md).
 
 ## Security
 
@@ -274,5 +307,7 @@ Report vulnerabilities privately through GitHub's [private vulnerability reporti
 ## License
 
 [MIT](LICENSE), 2026 Patrick King.
+
+The NinjaOne name and the "n" mark used in the icon and banner belong to their owner and are used here only to identify the product this server connects to.
 
 NinjaOne also runs its own hosted MCP server ([Katana AI](https://www.ninjaone.com/docs/ticketing/katana-ai-getting-started-with-the-model-context-protocol/)). This project is independent and open source. It is not affiliated with or endorsed by NinjaOne. NinjaOne is a trademark of its owner.
