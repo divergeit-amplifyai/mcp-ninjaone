@@ -5,5 +5,5 @@ plugins/ninjaone/server/ninja-one-mcp.mjs linguist-generated=true
 src/generated/** linguist-generated=true
 docs/TOOLS.md linguist-generated=true
 docs/api-coverage.md linguist-generated=true
-site/catalog.json linguist-generated=true
+docs/assets/*.svg linguist-generated=true
 spec/** linguist-vendored=true
