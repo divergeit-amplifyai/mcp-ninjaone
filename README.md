@@ -298,6 +298,20 @@ Every caller acts as the deployment's one NinjaOne API client, so use a `monitor
 
 **Per-caller roles.** Set `MCP_RBAC_READ_ROLE`, `MCP_RBAC_WRITE_ROLE` and `MCP_RBAC_DESTRUCTIVE_ROLE` to map Entra app roles (Azure) or Access groups (Cloudflare) to a tier. A caller's role can only narrow the deployment's gates, never widen them, and `ninjaone_status_gate` reports the caller's tier. `infra/scripts/entra-app.sh` creates the `NinjaOne.Read`, `NinjaOne.Write` and `NinjaOne.Destructive` app roles for you.
 
+**API clients (OpenAI Responses, xAI).** Both call a remote MCP server from their own cloud, so they need a public HTTPS endpoint and a bearer token (`MCP_HTTP_AUTH=bearer`). Pass `allowed_tools` with the read tools you need: it keeps the tool list out of the model's context and stops a write from being offered at all. xAI has no per-call approval, so `allowed_tools` and the server's own gates are the controls there. The gates still apply whatever the client sends.
+
+```json
+{
+  "type": "mcp",
+  "server_label": "ninjaone",
+  "server_url": "https://<your-host>/mcp",
+  "authorization": "<bearer token from your secret manager>",
+  "allowed_tools": ["ninjaone_list_organizations", "ninjaone_get_device_profile", "ninjaone_list_alerts"]
+}
+```
+
+**Claude.ai and ChatGPT connectors** register themselves over OAuth (Client ID Metadata Documents, or dynamic client registration). Microsoft Entra ID supports neither, so give those clients an app registration made for them: add the callback URL the connector setup shows you as a redirect URI on an Entra app, and enter that app's client id in the connector's advanced settings. Claude Code takes the same client with `claude mcp add --client-id`. For Claude Desktop, the local `.mcpb` bundle is simpler.
+
 Both deploy workflows are manual and off until `DEPLOY_AZURE_ENABLED` or `DEPLOY_CLOUDFLARE_ENABLED` is set. Lane rules: [LANES.md](LANES.md).
 
 ## Development
