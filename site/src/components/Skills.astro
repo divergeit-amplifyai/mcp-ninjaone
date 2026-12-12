@@ -1,0 +1,19 @@
+---
+// Skills the server serves on every lane, read from plugins/ninjaone/skills.
+import data from '../data/generated.json';
+const src = 'https://github.com/patrickking67/ninjaone-mcp/blob/main/plugins/ninjaone/skills/';
+---
+<ul class="skills not-content">
+  {data.skills.map((s) => (
+    <li><a href={`${src}${s.name}/SKILL.md`}><code>{s.name}</code></a><span>{s.summary}</span></li>
+  ))}
+</ul>
+<style>
+  .skills { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2rem; }
+  li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--sl-color-gray-5); font-size: var(--sl-text-sm); }
+  a { text-decoration: none; }
+  a code { color: var(--sl-color-accent); background: none; padding: 0; }
+  a:hover code { text-decoration: underline; }
+  span { color: var(--sl-color-gray-3); }
+  @media (max-width: 50rem) { .skills { grid-template-columns: 1fr; } li { grid-template-columns: 1fr; gap: .2rem; } }
+</style>

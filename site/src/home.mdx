@@ -3,43 +3,32 @@ title: NinjaOne MCP
 description: Safe, complete access to the NinjaOne RMM Public API v2 for AI agents. Read only by default.
 template: splash
 hero:
-  tagline: Every NinjaOne API call, none by accident. 317 tools covering all 315 Public API v2 operations, read only until you open the gates.
+  tagline: Every NinjaOne API call, none by accident. Read only until you open the gates.
   actions:
     - text: Install
       link: readme/#install
       variant: primary
     - text: Browse the tools
       link: tools/
-      variant: secondary
-    - text: GitHub
-      link: https://github.com/patrickking67/ninjaone-mcp
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
-import Gates from '../../components/Gates.astro';
-import Stats from '../../components/Stats.astro';
+import Kinds from '../../components/Kinds.astro';
+import Skills from '../../components/Skills.astro';
+import data from '../../data/generated.json';
 
-<Stats />
+## Tools
 
-## Nothing changes by accident
+{data.tools} tools covering all {data.operations} operations in the NinjaOne Public API v2. Every change also takes `confirm: true`, wide writes dry run first, and `NINJAONE_ALLOWED_ORG_IDS` holds every call to your organizations.
 
-<Gates />
+<Kinds />
 
-## Why it is safe to hand to an agent
+## Skills
 
+Playbooks for common jobs, served by the server itself on every lane: `ninjaone_list_skills`, `ninjaone_get_skill`, and `skill://ninjaone/<name>/SKILL.md`.
 
-<CardGrid>
-  <Card title="Read only by default">
-    Read tools always run. Writes need `NINJAONE_MODE=write`, destructive tools also need `NINJAONE_ALLOW_DESTRUCTIVE=true`, and every change takes `confirm: true`.
-  </Card>
-  <Card title="Inside the boundary">
-    `NINJAONE_ALLOWED_ORG_IDS` holds every call to your organizations. An organization is never inferred, secure custom field values are never requested, and an action is never replayed.
-  </Card>
-  <Card title="Every operation covered">
-    302 operations through typed tools and 13 through a gated passthrough. CI fails if a spec operation has no tool.
-  </Card>
-  <Card title="Runs where you do">
-    Local stdio, the Claude Desktop bundle, the Claude Code plugin, Azure Container Apps, Cloudflare Workers, and documented steps for AWS.
-  </Card>
-</CardGrid>
+<Skills />
+
+## Runs where you do
+
+Local stdio, the [Claude Desktop bundle](readme/#claude-desktop-mcpb), the [Claude Code and Codex plugin](plugin/), [Azure Container Apps](deploy-azure/), [Cloudflare Workers](deploy-cloudflare/), and [AWS](deploy-aws/).

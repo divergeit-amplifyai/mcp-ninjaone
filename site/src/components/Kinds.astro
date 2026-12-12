@@ -1,0 +1,43 @@
+---
+// Tool kinds with their counts and the gate each needs. Counts come from the
+// README via scripts/sync-docs.mjs. Status is a label, never color alone.
+import data from '../data/generated.json';
+const base = import.meta.env.BASE_URL;
+const kinds = [
+  { key: 'read', name: 'Read', gate: 'Always available', note: 'Lists, profiles, reports, search.' },
+  { key: 'interactive', name: 'Interactive', gate: 'Always available', note: 'Views that render in hosts with MCP Apps, JSON everywhere else.' },
+  { key: 'write', name: 'Write', gate: 'NINJAONE_MODE=write', note: 'Changes the API can undo, or that return the record as it was.' },
+  { key: 'destructive', name: 'Destructive', gate: '+ NINJAONE_ALLOW_DESTRUCTIVE=true', note: 'Deletes, reboots, scripts, patch apply, full replacements.' },
+] as const;
+---
+<ul class="kinds not-content">
+  {kinds.map((k) => (
+    <li data-kind={k.key}>
+      <span class="n">{data.kinds[k.key]}</span>
+      <span class="name">{k.name}</span>
+      <code set:html={k.gate.replaceAll('_', '_<wbr>')} />
+      <span class="note">{k.note}</span>
+    </li>
+  ))}
+</ul>
+<p class="more not-content"><a href={`${base}tools/`}>All {data.tools} tools, by toolset</a></p>
+<style>
+  .kinds { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--sl-color-gray-5); }
+  li { padding: 1.25rem 1.25rem 1.25rem 0; display: flex; flex-direction: column; gap: .35rem; border-bottom: 1px solid var(--sl-color-gray-5); }
+  li + li { padding-left: 1.25rem; border-left: 1px solid var(--sl-color-gray-5); }
+  .n { font-size: 2.25rem; font-weight: 700; letter-spacing: -.025em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--sl-color-white); }
+  .name { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sl-color-accent); }
+  code { font-size: var(--sl-text-xs); color: var(--sl-color-gray-2); background: none; padding: 0;  }
+  .note { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .more { margin-top: 1rem; font-size: var(--sl-text-sm); }
+  @media (max-width: 50rem) {
+    .kinds { grid-template-columns: repeat(2, 1fr); }
+    li, li + li { padding: 1rem 1rem 1rem 0; border-left: 0; }
+    li:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--sl-color-gray-5); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    li { animation: in .5s ease-out both; }
+    li:nth-child(2) { animation-delay: .06s; } li:nth-child(3) { animation-delay: .12s; } li:nth-child(4) { animation-delay: .18s; }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+</style>
