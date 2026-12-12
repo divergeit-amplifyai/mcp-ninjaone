@@ -3,9 +3,9 @@
   "manifest_version": "0.4",
   "name": "ninjaone",
   "display_name": "NinjaOne",
-  "version": "0.2.1",
-  "description": "NinjaOne RMM for Claude: fleet health, devices, patching, alerts, reports, ticketing and documentation through the NinjaOne Public API v2. Read-only by default.",
-  "long_description": "Every operation in the NinjaOne Public API v2 is reachable: 314 typed tools in toolsets, plus a gated passthrough for the rest.\n\n## Setup\n\n1. In NinjaOne, go to Administration > Apps > API and add a client app. Set the platform to API Services (machine-to-machine) and the grant to Client Credentials. Grant the monitoring scope to read, management to make changes, and control for scripts and remote actions.\n2. Install this bundle and enter the client id, client secret and region.\n3. Leave Mode at read to start. Set it to write for changes, and set Allow destructive actions to true on top of that for reboots, scripts, patch installs, deletes and replacements.\n\n## Safety\n\nRead-only until you turn writes on. Destructive actions need a second switch, and every change takes confirm: true. Wide changes are dry runs first, and writes return before and after. An optional organization boundary holds every call inside the clients you list. Secure custom field values are never requested.\n\n## Try\n\n- \"Show fleet health across every client.\"\n- \"Which servers have been offline for more than a day?\"\n- \"Summarize failed patches for Example Org this week.\"\n\nIndependent open-source project. Not affiliated with or endorsed by NinjaOne.",
+  "version": "0.2.2",
+  "description": "Connects to NinjaOne RMM so an MSP can review and manage its clients' devices through the NinjaOne Public API, read only by default.",
+  "long_description": "This server connects to NinjaOne, the remote monitoring and management platform, through its Public API v2. It is built for MSPs and IT teams that look after many client organizations from one NinjaOne account.\n\nIt helps with the everyday work of running a fleet: checking the health of every client at a glance, investigating one device, reviewing patch status and failures, working through alerts and tickets, and keeping documentation and asset records current. Interactive views and bundled playbooks cover the common jobs.\n\nIt stays read only until you change that. Changes need Mode set to write, and actions that cannot be undone, such as reboots, scripts and patch installs, also need Allow destructive actions. Every change is confirmed on the call, and an optional list of organization IDs keeps every request inside the clients you name. Secure custom field values are never requested.\n\nSetup: in NinjaOne, go to Administration > Apps > API and add a client app with the API Services (machine-to-machine) platform and the client credentials grant. Give it the monitoring scope for reads, and management or control only if you plan to make changes. Then enter the client ID, client secret and region. This is an independent project, not affiliated with or endorsed by NinjaOne.",
   "author": {
     "name": "Patrick King",
     "url": "https://github.com/patrickking67"
@@ -18,14 +18,22 @@
     "url": "https://github.com/patrickking67/ninjaone-mcp.git"
   },
   "license": "MIT",
-  "keywords": ["ninjaone", "rmm", "msp", "patching", "endpoint-management"],
+  "keywords": [
+    "ninjaone",
+    "rmm",
+    "msp",
+    "patching",
+    "endpoint-management"
+  ],
   "icon": "icon.png",
   "server": {
     "type": "node",
     "entry_point": "server/ninja-one-mcp.mjs",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/server/ninja-one-mcp.mjs"],
+      "args": [
+        "${__dirname}/server/ninja-one-mcp.mjs"
+      ],
       "env": {
         "NINJAONE_CLIENT_ID": "${user_config.client_id}",
         "NINJAONE_CLIENT_SECRET": "${user_config.client_secret}",
@@ -91,7 +99,13 @@
     }
   },
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"],
-    "runtimes": { "node": ">=22.0.0" }
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
   }
 }

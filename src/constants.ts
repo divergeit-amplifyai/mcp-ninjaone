@@ -11,7 +11,7 @@ export const ENV_PREFIX = 'NINJAONE';
 
 export const SERVER_NAME = 'ninja-one-mcp';
 export const SERVER_TITLE = 'NinjaOne';
-export const SERVER_VERSION = '0.2.1';
+export const SERVER_VERSION = '0.2.2';
 
 /**
  * NinjaOne instances are regional, and an API client exists in exactly one of

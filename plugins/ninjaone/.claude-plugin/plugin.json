@@ -1,8 +1,8 @@
 {
   "name": "ninjaone",
   "displayName": "NinjaOne",
-  "version": "0.2.1",
-  "description": "NinjaOne RMM for Claude: fleet health, devices, patching, alerts, reports, ticketing and documentation through the NinjaOne Public API v2. Read-only by default.",
+  "version": "0.2.2",
+  "description": "Connects to NinjaOne RMM so an MSP can review and manage its clients' devices through the NinjaOne Public API, read only by default.",
   "author": {
     "name": "Patrick King",
     "url": "https://github.com/patrickking67"
