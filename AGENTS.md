@@ -34,7 +34,7 @@ npm run pack:mcpb      # build/ninja-one-mcp.mcpb
 src/
   routes/*.ts      Route tables. One Route per endpoint. Most tool changes happen here.
   engine.ts        Route -> tool: gate, scope, request, before, dry run, send, after, shape
-  tools/           Hand-written tools: workflows, views, passthrough, diagnostics, resources
+  tools/           Hand-written tools: workflows, views, passthrough, diagnostics, resources, skills
   auth.ts          OAuth client credentials and the token cache
   client.ts        HTTP, retries, noRetry
   orgs.ts          Organization directory and boundary
@@ -46,7 +46,7 @@ src/
   http/            Node HTTP lane (the container): main.ts entry, node:http adapter, Host guard
   worker/          Cloudflare Workers lane: export default { fetch }
   apps/theme.ts    THEME_CSS, the one stylesheet for every view
-  generated/       Generated files: docs index, body docs and the views runtime. Do not edit.
+  generated/       Generated files: docs index, skills, body docs and the views runtime. Do not edit.
 spec/              NinjaOne OpenAPI spec (source of truth)
 scripts/           conformance, coverage, catalog, generators, bundle, pack
 plugins/ninjaone/  The NinjaOne plugin (Claude Code and Codex) and the committed bundle

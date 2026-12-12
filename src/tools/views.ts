@@ -137,7 +137,7 @@ export function registerViewTools(server: McpServer, ctx: ToolContext): void {
   const views: ViewSpec[] = [
     {
       noun: 'fleet',
-      title: 'NinjaOne fleet health',
+      title: 'Fleet health',
       description:
         `Interactive fleet health: totals and one row per organization (devices, offline share, patches pending and failed, alerts, AV threats), ` +
         `sortable and filterable; selecting a row asks for that client's offline devices. Same data as ${P}_report_fleet_health, which hosts without MCP Apps receive as JSON.`,
@@ -150,7 +150,7 @@ export function registerViewTools(server: McpServer, ctx: ToolContext): void {
     },
     {
       noun: 'device',
-      title: 'NinjaOne device',
+      title: 'Device',
       description: `Interactive device page: status, OS and hardware, volumes with usage meters, open patches and active alerts. Same data as ${P}_get_device_profile.`,
       script: DEVICE_JS,
       inputSchema: { device_id: z.number().int().describe('Device id.') },
@@ -158,7 +158,7 @@ export function registerViewTools(server: McpServer, ctx: ToolContext): void {
     },
     {
       noun: 'alerts',
-      title: 'NinjaOne alerts',
+      title: 'Alerts',
       description:
         `Interactive list of active alerts with severity counts and a Reset button per alert. Reset calls ${P}_reset_alert, which needs ` +
         `NINJAONE_MODE=write and is confirmed in the view. Same rows as ${P}_list_alerts.`,

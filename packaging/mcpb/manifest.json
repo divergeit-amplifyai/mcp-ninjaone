@@ -3,19 +3,19 @@
   "manifest_version": "0.4",
   "name": "ninjaone",
   "display_name": "NinjaOne",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NinjaOne RMM for Claude: fleet health, devices, patching, alerts, reports, ticketing and documentation through the NinjaOne Public API v2. Read-only by default.",
   "long_description": "Every operation in the NinjaOne Public API v2 is reachable: 314 typed tools in toolsets, plus a gated passthrough for the rest.\n\n## Setup\n\n1. In NinjaOne, go to Administration > Apps > API and add a client app. Set the platform to API Services (machine-to-machine) and the grant to Client Credentials. Grant the monitoring scope to read, management to make changes, and control for scripts and remote actions.\n2. Install this bundle and enter the client id, client secret and region.\n3. Leave Mode at read to start. Set it to write for changes, and set Allow destructive actions to true on top of that for reboots, scripts, patch installs, deletes and replacements.\n\n## Safety\n\nRead-only until you turn writes on. Destructive actions need a second switch, and every change takes confirm: true. Wide changes are dry runs first, and writes return before and after. An optional organization boundary holds every call inside the clients you list. Secure custom field values are never requested.\n\n## Try\n\n- \"Show fleet health across every client.\"\n- \"Which servers have been offline for more than a day?\"\n- \"Summarize failed patches for Example Org this week.\"\n\nIndependent open-source project. Not affiliated with or endorsed by NinjaOne.",
   "author": {
     "name": "Patrick King",
     "url": "https://github.com/patrickking67"
   },
-  "homepage": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme",
-  "documentation": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme",
-  "support": "https://github.com/divergeitamplifyai/ninja-one-mcp/issues",
+  "homepage": "https://github.com/patrickking67/ninjaone-mcp#readme",
+  "documentation": "https://github.com/patrickking67/ninjaone-mcp#readme",
+  "support": "https://github.com/patrickking67/ninjaone-mcp/issues",
   "repository": {
     "type": "git",
-    "url": "https://github.com/divergeitamplifyai/ninja-one-mcp.git"
+    "url": "https://github.com/patrickking67/ninjaone-mcp.git"
   },
   "license": "MIT",
   "keywords": ["ninjaone", "rmm", "msp", "patching", "endpoint-management"],
@@ -72,10 +72,10 @@
       "default": "read"
     },
     "allow_destructive": {
-      "type": "string",
+      "type": "boolean",
       "title": "Allow destructive actions",
-      "description": "true allows reboots, scripts, patch installs, deletes and replacements. Needs Mode = write.",
-      "default": "false"
+      "description": "On allows reboots, scripts, patch installs, deletes and replacements. Needs Mode = write.",
+      "default": false
     },
     "toolsets": {
       "type": "string",

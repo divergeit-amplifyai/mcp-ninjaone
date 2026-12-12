@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ninjaone",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NinjaOne RMM: fleet health, devices, patching, alerts, reports, ticketing and documentation through the NinjaOne Public API v2. Read-only by default.",
   "author": {
     "name": "Patrick King",
     "url": "https://github.com/patrickking67"
   },
-  "homepage": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme",
-  "repository": "https://github.com/divergeitamplifyai/ninja-one-mcp",
+  "homepage": "https://github.com/patrickking67/ninjaone-mcp#readme",
+  "repository": "https://github.com/patrickking67/ninjaone-mcp",
   "license": "MIT",
   "keywords": ["ninjaone", "rmm", "msp", "endpoint-management", "patching", "mcp"],
   "extensions": {
@@ -21,7 +21,7 @@
         "developerName": "Patrick King",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
-        "websiteURL": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme",
+        "websiteURL": "https://github.com/patrickking67/ninjaone-mcp#readme",
         "defaultPrompt": [
           "Use NinjaOne to show fleet health across every client.",
           "Use NinjaOne to list offline servers and why they need attention.",

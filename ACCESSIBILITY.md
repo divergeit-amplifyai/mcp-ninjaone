@@ -51,7 +51,7 @@ above by hand.
 ## Reporting accessibility issues
 
 Open an issue at
-https://github.com/divergeitamplifyai/ninja-one-mcp/issues/new?template=bug.yml
+https://github.com/patrickking67/ninjaone-mcp/issues/new?template=bug.yml
 and put "Accessibility" in the title. If GitHub itself is hard to use for you,
 say so in any channel you can reach us on and we will open the issue for you.
 

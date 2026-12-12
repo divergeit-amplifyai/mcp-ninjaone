@@ -1,7 +1,7 @@
 {
   "server": "ninjaone",
   "source": "derived",
-  "reviewed": "2026-11-24",
+  "reviewed": "2026-12-12",
   "endpointNote": "Generated from this repository's tools/list (all toolsets), with blast radius and rollback written from each route's scope, read-back and verb, and hand-written for device actions, replacements, access changes and secrets. CI fails if a tool is added, removed or reclassified without updating this file. Set source to verified after a person reviews every entry.",
   "tools": {
     "ninjaone_add_catalog_ticket_products": {
@@ -559,6 +559,9 @@
     "ninjaone_get_scan_group": {
       "mutating": false
     },
+    "ninjaone_get_skill": {
+      "mutating": false
+    },
     "ninjaone_get_software_license": {
       "mutating": false
     },
@@ -779,6 +782,9 @@
       "mutating": false
     },
     "ninjaone_list_scripts": {
+      "mutating": false
+    },
+    "ninjaone_list_skills": {
       "mutating": false
     },
     "ninjaone_list_software_licenses": {

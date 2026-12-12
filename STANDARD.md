@@ -39,7 +39,7 @@ and here in the same pull request.
 _Why:_ a person scanning a permission list, and a model deciding what is safe to
 run in parallel, both read the verb first.
 
-**N3. MUST** give every tool a `title` (Title Case, derived from the name unless
+**N3. MUST** give every tool a `title` (sentence case with no vendor name, derived from the name unless
 there is a reason not to) and a description that says what the tool does, when
 to use it, what it returns, and what to call next.
 _Why:_ the title is what a person approves; the description is what the model

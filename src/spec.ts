@@ -56,13 +56,21 @@ export interface ToolSpec<S extends ZodRawShapeCompat, O extends ZodRawShapeComp
 
 const NAME_PATTERN = new RegExp(`^${TOOL_PREFIX}_[a-z0-9]+(?:_[a-z0-9]+)+$`);
 
-const SHOUTED: Record<string, string> = { api: 'API', id: 'ID', ids: 'IDs', url: 'URL', urls: 'URLs', os: 'OS', kb: 'KB', csv: 'CSV', psa: 'PSA', itam: 'ITAM', raid: 'RAID' };
+/** Acronyms and product terms keep their own casing inside a sentence-case title. */
+const SHOUTED: Record<string, string> = {
+  api: 'API', id: 'ID', ids: 'IDs', url: 'URL', urls: 'URLs', os: 'OS', kb: 'KB', csv: 'CSV', psa: 'PSA', itam: 'ITAM', raid: 'RAID',
+  windows: 'Windows',
+};
 
+/**
+ * Display title from the tool name: sentence case, no vendor prefix ("ninjaone_reboot_device" ->
+ * "Reboot device"). Hosts already group tools under the server name, so the vendor is not repeated.
+ */
 export function titleFromName(name: string): string {
   return name
     .slice(TOOL_PREFIX.length + 1)
     .split('_')
-    .map((word) => SHOUTED[word] ?? word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word, i) => SHOUTED[word] ?? (i === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word))
     .join(' ');
 }
 

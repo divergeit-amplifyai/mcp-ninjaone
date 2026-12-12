@@ -1,7 +1,7 @@
 {
-  "name": "ninja-one-mcp",
+  "name": "ninjaone-mcp",
   "interface": {
-    "displayName": "NinjaOne (ninja-one-mcp)"
+    "displayName": "NinjaOne (ninjaone-mcp)"
   },
   "plugins": [
     {
