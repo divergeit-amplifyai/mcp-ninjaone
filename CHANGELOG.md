@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-Version 0.2.0 in package.json and every manifest.
+Version 0.2.1 in package.json and every manifest.
 
 ### Breaking changes
 
