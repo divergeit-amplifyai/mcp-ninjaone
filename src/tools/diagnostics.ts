@@ -47,6 +47,7 @@ export function registerDiagnosticTools(server: McpServer, ctx: ToolContext): vo
           scripts_and_remote_actions: scopes.includes('control'),
         },
         env_file: config.envFile ? { path: config.envFile.path, keys_loaded: config.envFile.loaded } : null,
+        onepassword: config.onePassword ? { keys_loaded: config.onePassword.loaded, problem: config.onePassword.problem ?? null } : null,
         missing_env_vars: config.missing,
         config_problems: config.problems,
         default_org: config.defaultOrg ?? null,

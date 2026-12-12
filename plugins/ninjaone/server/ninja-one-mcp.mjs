@@ -28616,7 +28616,7 @@ var TOOL_PREFIX = "ninjaone";
 var ENV_PREFIX = "NINJAONE";
 var SERVER_NAME = "ninja-one-mcp";
 var SERVER_TITLE = "NinjaOne";
-var SERVER_VERSION = "0.2.2";
+var SERVER_VERSION = "0.2.3";
 var REGIONS = {
   us: "https://app.ninjarmm.com",
   us2: "https://us2.ninjarmm.com",
@@ -28904,6 +28904,85 @@ function applyEnvFile(env = process.env) {
     return { path, loaded };
   } catch (error62) {
     return { path, loaded: [], problem: `${path} could not be read (${error62 instanceof Error ? error62.message : "error"}).` };
+  }
+}
+
+// dist/onepassword.js
+import { execFileSync } from "node:child_process";
+import { existsSync, lstatSync, readFileSync as readFileSync2 } from "node:fs";
+import { homedir as homedir2 } from "node:os";
+import { join as join2 } from "node:path";
+var SOURCES_VENDOR = "ninjaone";
+var ONEPASSWORD_KEYS = ["NINJAONE_CLIENT_ID", "NINJAONE_CLIENT_SECRET", "NINJAONE_REGION"];
+function isPrivate(path, kind) {
+  const s = lstatSync(path);
+  const uid = typeof process.getuid === "function" ? process.getuid() : -1;
+  return s.uid === uid && (s.mode & 63) === 0 && (kind === "file" ? s.isFile() : s.isDirectory());
+}
+var defaultDeps = {
+  platform: process.platform,
+  sourcesDir: join2(homedir2(), "Library", "Application Support", "Patrick King MCP"),
+  run: (file2, args, env) => execFileSync(file2, args, { cwd: "/", env, stdio: ["ignore", "pipe", "ignore"], timeout: 45e3, maxBuffer: 65536, encoding: "utf8" }),
+  isPrivate
+};
+var blank = (v) => v === void 0 || v.trim() === "";
+function clearTemplates(env = process.env) {
+  for (const [key, value2] of Object.entries(env)) {
+    if (key.startsWith("NINJAONE_") && /^\$\{user_config\.[A-Za-z0-9_]+\}$/.test(value2 ?? ""))
+      delete env[key];
+  }
+}
+function applyOnePassword(env = process.env, deps = defaultDeps) {
+  if (deps.platform !== "darwin" || env.NINJAONE_1PASSWORD?.trim().toLowerCase() === "off")
+    return void 0;
+  if (!blank(env.NINJAONE_CLIENT_ID) || !blank(env.NINJAONE_CLIENT_SECRET))
+    return void 0;
+  const file2 = join2(deps.sourcesDir, "sources.json");
+  if (!existsSync(file2))
+    return void 0;
+  const fail = (problem) => ({ loaded: [], problem });
+  try {
+    if (!deps.isPrivate(deps.sourcesDir, "dir") || !deps.isPrivate(file2, "file")) {
+      return fail("The 1Password sources file and its folder must be private to this user (chmod 700 and 600). Skipped.");
+    }
+    const settings = JSON.parse(readFileSync2(file2, "utf8"));
+    const source = settings.vendors?.[SOURCES_VENDOR];
+    if (!source)
+      return void 0;
+    const keys = ONEPASSWORD_KEYS;
+    const required2 = source.required;
+    if (!Array.isArray(required2) || !required2.length || !required2.every((k) => typeof k === "string" && keys.includes(k))) {
+      return fail(`The "${SOURCES_VENDOR}" entry in the 1Password sources file lists required fields this server does not read.`);
+    }
+    if (typeof settings.op !== "string" || typeof settings.node !== "string" || typeof settings.account !== "string") {
+      return fail('The 1Password sources file needs "op", "node" and "account".');
+    }
+    const args = ["run", "--account", settings.account];
+    const childEnv = { HOME: homedir2(), PATH: "/usr/bin:/bin:/opt/homebrew/bin" };
+    if (typeof source.environment === "string")
+      args.push("--environment", source.environment);
+    for (const [key, ref] of Object.entries(source.references ?? {})) {
+      if (!keys.includes(key) || typeof ref !== "string" || !ref.startsWith("op://"))
+        return fail("The 1Password sources file has an invalid reference.");
+      childEnv[key] = ref;
+    }
+    const select = "const o={};for(const k of process.argv.slice(1)){if(process.env[k])o[k]=process.env[k]}process.stdout.write(JSON.stringify(o))";
+    args.push("--no-masking", "--", settings.node, "-e", select, ...keys);
+    const values = JSON.parse(deps.run(settings.op, args, childEnv));
+    if (!required2.every((k) => typeof values[k] === "string" && values[k])) {
+      return fail(`The 1Password Environment for "${SOURCES_VENDOR}" did not return every required field.`);
+    }
+    const loaded = [];
+    for (const key of keys) {
+      const value2 = values[key];
+      if (typeof value2 === "string" && value2 && blank(env[key])) {
+        env[key] = value2;
+        loaded.push(key);
+      }
+    }
+    return { loaded };
+  } catch {
+    return fail("Could not read the NinjaOne credentials from 1Password. Unlock 1Password (or approve its prompt) and restart the client.");
   }
 }
 
@@ -41418,6 +41497,7 @@ function registerDiagnosticTools(server, ctx) {
           scripts_and_remote_actions: scopes.includes("control")
         },
         env_file: config2.envFile ? { path: config2.envFile.path, keys_loaded: config2.envFile.loaded } : null,
+        onepassword: config2.onePassword ? { keys_loaded: config2.onePassword.loaded, problem: config2.onePassword.problem ?? null } : null,
         missing_env_vars: config2.missing,
         config_problems: config2.problems,
         default_org: config2.defaultOrg ?? null,
@@ -42229,9 +42309,14 @@ function createServer(config2, options = {}) {
 
 // dist/index.js
 async function main() {
+  clearTemplates();
+  const onePassword = applyOnePassword();
   const envFile = applyEnvFile();
   const config2 = loadConfig();
   config2.envFile = envFile;
+  config2.onePassword = onePassword;
+  if (onePassword?.problem)
+    config2.problems.push(onePassword.problem);
   config2.envFilePath = process.env.NINJAONE_ENV_FILE?.trim().toLowerCase() === "none" ? void 0 : defaultEnvFilePath();
   if (envFile?.problem)
     config2.problems.push(envFile.problem);
@@ -42252,6 +42337,7 @@ async function main() {
     missing_env_vars: config2.missing,
     config_problems: config2.problems,
     env_file_keys: config2.envFile?.loaded ?? [],
+    onepassword_keys: config2.onePassword?.loaded ?? [],
     tools: tools.size
   });
 }

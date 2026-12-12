@@ -98,7 +98,8 @@ if (!existsSync(join(ROOT, entry))) {
 }
 
 // A closed loopback port: if anything did try the network it fails locally.
-const BASE_ENV = { [BASE_URL_ENV]: 'http://127.0.0.1:9', ...EXTRA_ENV };
+// Never reach a real local credential source (1Password, env file) from conformance runs.
+const BASE_ENV = { [BASE_URL_ENV]: 'http://127.0.0.1:9', NINJAONE_1PASSWORD: 'off', NINJAONE_ENV_FILE: 'none', ...EXTRA_ENV };
 
 async function withServer(extraEnv, fn) {
   const transport = new StdioClientTransport({

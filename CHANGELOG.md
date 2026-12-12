@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-Version 0.2.2 in package.json and every manifest.
+Version 0.2.3 in package.json and every manifest.
 
 ### Breaking changes
 
@@ -37,6 +37,8 @@ Also:
 
 ### Added
 
+- **1Password source (stdio, macOS):** when the client ID and secret are empty, the server reads the `ninjaone` entry of `~/Library/Application Support/Patrick King MCP/sources.json` and runs `op run` for its Environment in a short-lived child, keeping only `NINJAONE_CLIENT_ID`, `NINJAONE_CLIENT_SECRET` and `NINJAONE_REGION` in memory. Host settings win; the credentials file comes after. `ninjaone_status_server` reports which keys came from 1Password and any problem. `NINJAONE_1PASSWORD=off` skips it. Tests and conformance run with it off.
+
 - **Skills on every lane:** `ninjaone_list_skills` and `ninjaone_get_skill` (read, core toolset) and `skill://ninjaone/<name>/SKILL.md` resources serve the 13 plugin skills from the server, so the `.mcpb` and the remote lanes carry them. `scripts/gen-docs.mjs` inlines `plugins/ninjaone/skills/*/SKILL.md` into `src/generated/llms.ts` and refuses a skill whose name does not match its folder or whose description is empty or over 1024 characters. `test/skills.test.mjs` checks the front matter, that the served text matches the files, and that a skill names only registered tools.
 - The `.mcpb` packs `skills/` beside `server/`, and `pack:mcpb` runs `mcpb validate` (CLI 2.1.2, through npx) on the staged manifest before zipping.
 
@@ -57,6 +59,8 @@ Also:
 - The repository moved to `patrickking67/ninjaone-mcp`. Links, the container image name, both marketplace names (`ninjaone-mcp`, so the plugin installs as `ninjaone@ninjaone-mcp`) and the manifests follow it. The npm package, bin and `~/.config/ninja-one-mcp/.env` path are unchanged.
 - Tool titles are sentence case with no vendor name ("Reboot device", not "Reboot Device"); acronyms and product terms keep their casing. Tool names are unchanged. STANDARD.md N3 says so and `check-conformance.mjs` enforces it.
 - The `.mcpb`, Claude and Codex plugin descriptions describe the server in plain paragraphs (what it connects to, who it is for, the work it helps with, safety and setup) instead of listing tools, with the same wording in every manifest.
+- `.mcpb`: Client ID, Client secret and Region are optional, so empty settings fall back to 1Password.
+- `package.json` repository, homepage and bugs point at `patrickking67/ninjaone-mcp`.
 - `.mcpb`: Allow destructive actions is a boolean switch instead of a "true"/"false" string. Claude Desktop passes it to the server as the same string.
 
 - `ninjaone_set_device_maintenance` now documents `start` and `end` as ISO-8601 or epoch milliseconds, as the spec says (it said epoch seconds).

@@ -172,6 +172,17 @@ chmod 600 ~/.config/ninja-one-mcp/.env
 
 Only `NINJAONE_*` keys are read, the environment always wins over the file, and the file is ignored if other users can read it.
 
+### 1Password
+
+On macOS the stdio lanes (the `.mcpb`, the Claude Code and Codex plugins, `npx`) can take the credentials from a 1Password Environment, so the client ID and secret never sit in a host setting or a file. When `NINJAONE_CLIENT_ID` and `NINJAONE_CLIENT_SECRET` are both empty and the private file `~/Library/Application Support/Patrick King MCP/sources.json` has a `ninjaone` entry, the server runs `op run` for that entry's Environment in a short-lived child process and keeps only `NINJAONE_CLIENT_ID`, `NINJAONE_CLIENT_SECRET` and `NINJAONE_REGION`. A setting that is filled in always wins.
+
+- The file and its folder must be private to you (chmod 600 and 700), or the step is skipped.
+- The entry's `required` list names the fields that must come back, for example `["NINJAONE_CLIENT_ID", "NINJAONE_CLIENT_SECRET", "NINJAONE_REGION"]`.
+- Values stay in process memory: never on disk, in a log or in a tool result. `ninjaone_status_server` reports which keys came from 1Password, never their values, and any problem.
+- Set `NINJAONE_1PASSWORD=off` to skip it.
+
+Order per key: host settings, then 1Password, then the credentials file.
+
 ## Safety model
 
 <picture>
