@@ -28616,7 +28616,7 @@ var TOOL_PREFIX = "ninjaone";
 var ENV_PREFIX = "NINJAONE";
 var SERVER_NAME = "ninja-one-mcp";
 var SERVER_TITLE = "NinjaOne";
-var SERVER_VERSION = "0.2.1";
+var SERVER_VERSION = "0.2.2";
 var REGIONS = {
   us: "https://app.ninjarmm.com",
   us2: "https://us2.ninjarmm.com",

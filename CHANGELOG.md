@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-Version 0.2.1 in package.json and every manifest.
+Version 0.2.2 in package.json and every manifest.
 
 ### Breaking changes
 
@@ -56,6 +56,7 @@ Also:
 
 - The repository moved to `patrickking67/ninjaone-mcp`. Links, the container image name, both marketplace names (`ninjaone-mcp`, so the plugin installs as `ninjaone@ninjaone-mcp`) and the manifests follow it. The npm package, bin and `~/.config/ninja-one-mcp/.env` path are unchanged.
 - Tool titles are sentence case with no vendor name ("Reboot device", not "Reboot Device"); acronyms and product terms keep their casing. Tool names are unchanged. STANDARD.md N3 says so and `check-conformance.mjs` enforces it.
+- The `.mcpb`, Claude and Codex plugin descriptions describe the server in plain paragraphs (what it connects to, who it is for, the work it helps with, safety and setup) instead of listing tools, with the same wording in every manifest.
 - `.mcpb`: Allow destructive actions is a boolean switch instead of a "true"/"false" string. Claude Desktop passes it to the server as the same string.
 
 - `ninjaone_set_device_maintenance` now documents `start` and `end` as ISO-8601 or epoch milliseconds, as the spec says (it said epoch seconds).

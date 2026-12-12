@@ -11,7 +11,7 @@
     {
       "name": "ninjaone",
       "source": "./plugins/ninjaone",
-      "description": "NinjaOne RMM: fleet health, devices, patching, alerts, reports, ticketing and documentation. Read-only by default.",
+      "description": "Connects to NinjaOne RMM so an MSP can review and manage its clients' devices through the NinjaOne Public API, read only by default.",
       "category": "productivity",
       "homepage": "https://github.com/patrickking67/ninjaone-mcp#readme"
     }
