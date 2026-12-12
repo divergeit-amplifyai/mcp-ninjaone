@@ -290,6 +290,7 @@ The same server runs as a shared remote MCP endpoint, read only by default:
 
 - **Azure Container Apps**, Entra ID sign-in, NinjaOne client id and secret in Key Vault: [docs/deploy-azure.md](docs/deploy-azure.md).
 - **Cloudflare Workers**, Cloudflare Access or a bearer token: [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
+- **AWS ECS Fargate**, the same container image behind an ALB, secrets in Secrets Manager (manual steps): [docs/deploy-aws.md](docs/deploy-aws.md).
 
 Every caller acts as the deployment's one NinjaOne API client, so use a `monitoring`-only client and `NINJAONE_ALLOWED_ORG_IDS` where you can.
 
