@@ -22,6 +22,8 @@ const HANDWRITTEN = {
   ninjaone_status_server: 'core',
   ninjaone_status_gate: 'core',
   ninjaone_test_connection: 'core',
+  ninjaone_list_skills: 'core',
+  ninjaone_get_skill: 'core',
   ninjaone_find_organization: 'core',
   ninjaone_report_fleet_health: 'core',
   ninjaone_get_device_profile: 'devices',

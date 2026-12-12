@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="NinjaOne MCP server: every NinjaOne API call, none by accident. 315 tools, read only by default." width="880">
+  <img src="docs/assets/banner.svg" alt="NinjaOne MCP server: every NinjaOne API call, none by accident. 317 tools, read only by default." width="880">
 </p>
 
 <p align="center">
-  <a href="https://github.com/divergeitamplifyai/ninja-one-mcp/actions/workflows/ci.yml"><img src="https://github.com/divergeitamplifyai/ninja-one-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/divergeitamplifyai/ninja-one-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/divergeitamplifyai/ninja-one-mcp?color=053856&label=release" alt="Latest release"></a>
+  <a href="https://github.com/patrickking67/ninjaone-mcp/actions/workflows/ci.yml"><img src="https://github.com/patrickking67/ninjaone-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/patrickking67/ninjaone-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/patrickking67/ninjaone-mcp?color=053856&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-053856" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/node-22%2B-053856" alt="Node 22 or later">
   <img src="https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-04FF88?labelColor=053856" alt="MCP over stdio and HTTP">
@@ -48,7 +48,7 @@ Requires Node 22 or later. Any MCP client that runs stdio servers can start it s
   "mcpServers": {
     "ninjaone": {
       "command": "npx",
-      "args": ["-y", "github:divergeitamplifyai/ninja-one-mcp"],
+      "args": ["-y", "github:patrickking67/ninjaone-mcp"],
       "env": {
         "NINJAONE_CLIENT_ID": "<from your secret manager>",
         "NINJAONE_CLIENT_SECRET": "<from your secret manager>",
@@ -66,13 +66,13 @@ Or from a checkout: `npm ci && npm run build`, then `"command": "node", "args": 
 <summary><b>Codex</b></summary>
 
 ```bash
-codex mcp add ninjaone --env NINJAONE_CLIENT_ID=your-id --env NINJAONE_CLIENT_SECRET=your-secret --env NINJAONE_REGION=us -- npx -y github:divergeitamplifyai/ninja-one-mcp
+codex mcp add ninjaone --env NINJAONE_CLIENT_ID=your-id --env NINJAONE_CLIENT_SECRET=your-secret --env NINJAONE_REGION=us -- npx -y github:patrickking67/ninjaone-mcp
 ```
 
 Or install the plugin, then put the credentials in the [credentials file](#credentials-file):
 
 ```bash
-codex plugin marketplace add divergeitamplifyai/ninja-one-mcp
+codex plugin marketplace add patrickking67/ninjaone-mcp
 ```
 </details>
 
@@ -85,7 +85,7 @@ codex plugin marketplace add divergeitamplifyai/ninja-one-mcp
 <details>
 <summary><b>VS Code with GitHub Copilot</b></summary>
 
-[Install in VS Code](https://vscode.dev/redirect/mcp/install?name=ninjaone&config=%7B%22name%22%3A%22ninjaone%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22github%3Adivergeitamplifyai%2Fninja-one-mcp%22%5D%2C%22env%22%3A%7B%22NINJAONE_CLIENT_ID%22%3A%22%24%7Binput%3Aninjaone_client_id%7D%22%2C%22NINJAONE_CLIENT_SECRET%22%3A%22%24%7Binput%3Aninjaone_client_secret%7D%22%2C%22NINJAONE_REGION%22%3A%22us%22%7D%2C%22inputs%22%3A%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22ninjaone_client_id%22%2C%22description%22%3A%22NinjaOne%20client%20id%22%7D%2C%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22ninjaone_client_secret%22%2C%22description%22%3A%22NinjaOne%20client%20secret%22%2C%22password%22%3Atrue%7D%5D%7D), or add `.vscode/mcp.json`. VS Code prompts for the secret and stores it securely:
+[Install in VS Code](https://vscode.dev/redirect/mcp/install?name=ninjaone&config=%7B%22name%22%3A%22ninjaone%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22github%3Apatrickking67%2Fninjaone-mcp%22%5D%2C%22env%22%3A%7B%22NINJAONE_CLIENT_ID%22%3A%22%24%7Binput%3Aninjaone_client_id%7D%22%2C%22NINJAONE_CLIENT_SECRET%22%3A%22%24%7Binput%3Aninjaone_client_secret%7D%22%2C%22NINJAONE_REGION%22%3A%22us%22%7D%2C%22inputs%22%3A%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22ninjaone_client_id%22%2C%22description%22%3A%22NinjaOne%20client%20id%22%7D%2C%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22ninjaone_client_secret%22%2C%22description%22%3A%22NinjaOne%20client%20secret%22%2C%22password%22%3Atrue%7D%5D%7D), or add `.vscode/mcp.json`. VS Code prompts for the secret and stores it securely:
 
 ```json
 {
@@ -97,7 +97,7 @@ codex plugin marketplace add divergeitamplifyai/ninja-one-mcp
     "ninjaone": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "github:divergeitamplifyai/ninja-one-mcp"],
+      "args": ["-y", "github:patrickking67/ninjaone-mcp"],
       "env": {
         "NINJAONE_CLIENT_ID": "${input:ninjaone_client_id}",
         "NINJAONE_CLIENT_SECRET": "${input:ninjaone_client_secret}",
@@ -108,24 +108,24 @@ codex plugin marketplace add divergeitamplifyai/ninja-one-mcp
 }
 ```
 
-Copilot sends at most 128 tools per request. The default toolsets list 108.
+Copilot sends at most 128 tools per request. The default toolsets list 110.
 </details>
 
 ### Claude Desktop (.mcpb)
 
-Download `ninja-one-mcp.mcpb` from the [latest release](https://github.com/divergeitamplifyai/ninja-one-mcp/releases/latest) and open it. Fill in the fields under Settings > Extensions. The client secret is stored by Claude Desktop, not in a file, and never shown to the model. Mode defaults to `read`.
+Download `ninja-one-mcp.mcpb` from the [latest release](https://github.com/patrickking67/ninjaone-mcp/releases/latest) and open it. Fill in the fields under Settings > Extensions. The client secret is stored by Claude Desktop, not in a file, and never shown to the model. Mode defaults to `read`, and Allow destructive actions is an off switch. The bundle carries the same 13 skills as the plugins: the server serves them through `ninjaone_list_skills`, `ninjaone_get_skill` and `skill://ninjaone/<name>/SKILL.md`, because the `.mcpb` format has no skills field.
 
 ### Claude Code plugin
 
 ```bash
-claude plugin marketplace add divergeitamplifyai/ninja-one-mcp
-claude plugin install ninjaone@ninja-one-mcp
+claude plugin marketplace add patrickking67/ninjaone-mcp
+claude plugin install ninjaone@ninjaone-mcp
 ```
 
 Claude Code asks for the client id, secret, region, mode and toolsets, and keeps the secret in your system keychain. The same plugin works in Codex. It adds 13 skills; see [Skills](#skills). To add only the server:
 
 ```bash
-claude mcp add ninjaone -e NINJAONE_CLIENT_ID=your-id -e NINJAONE_CLIENT_SECRET=your-secret -e NINJAONE_REGION=us -- npx -y github:divergeitamplifyai/ninja-one-mcp
+claude mcp add ninjaone -e NINJAONE_CLIENT_ID=your-id -e NINJAONE_CLIENT_SECRET=your-secret -e NINJAONE_REGION=us -- npx -y github:patrickking67/ninjaone-mcp
 ```
 
 ### Create the API client
@@ -190,7 +190,7 @@ Only `NINJAONE_*` keys are read, the environment always wins over the file, and 
 
 ## Tools
 
-315 tools: 151 read, 3 interactive views, 105 write, 56 destructive. The default toolsets list 108 (78 read and views, 19 write, 11 destructive). Every tool, with its kind, is in [docs/TOOLS.md](docs/TOOLS.md).
+317 tools: 153 read, 3 interactive views, 105 write, 56 destructive. The default toolsets list 110 (80 read and views, 19 write, 11 destructive). Every tool, with its kind, is in [docs/TOOLS.md](docs/TOOLS.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/toolsets-dark.svg">
@@ -207,13 +207,13 @@ The chart's read, write and destructive counts for each toolset are in the [tool
 | `ninjaone_status_gate` | read | Gate state and the settings that change it. |
 | `ninjaone_test_connection` | read | One token request and one cheap authenticated call. |
 
-### Toolsets (315)
+### Toolsets (317)
 
 `NINJAONE_TOOLSETS` picks what is listed: `all`, `default`, or a list such as `default,billing`. Toolsets only decide listing; annotations and gates never change with them.
 
 | Toolset | Tools | Covers |
 |---|---:|---|
-| `core` | 14 | Diagnostics, organizations, locations, find, fleet health. Always on. |
+| `core` | 16 | Diagnostics, skills, organizations, locations, find, fleet health. Always on. |
 | `devices` | 27 | Device lists, search, profile, hardware, software, services, custom field values. |
 | `alerts` | 7 | Alerts, activities, jobs. |
 | `reports` | 23 | Fleet-wide `/v2/queries` reports: inventory, patches, antivirus, health, custom fields. |
@@ -255,7 +255,7 @@ All four are built into the server, so they work on every lane, including Cloudf
 
 ### Skills
 
-The [NinjaOne plugin](plugins/ninjaone/README.md) for Claude Code and Codex adds skills that encode the safe way to do common jobs:
+The [NinjaOne plugin](plugins/ninjaone/README.md) for Claude Code and Codex adds skills that encode the safe way to do common jobs. The server serves the same skills on every lane, `.mcpb` and remote included: `ninjaone_list_skills` lists them, `ninjaone_get_skill` returns one, and each is a resource at `skill://ninjaone/<name>/SKILL.md`. The source is `plugins/ninjaone/skills/<name>/SKILL.md`; `npm run gen` inlines it into the server.
 
 | Skill | For |
 |---|---|
@@ -304,7 +304,7 @@ Standard and review checklist: [STANDARD.md](STANDARD.md), [CHECKLIST.md](CHECKL
 
 ## Security
 
-Report vulnerabilities privately through GitHub's [private vulnerability reporting](https://github.com/divergeitamplifyai/ninja-one-mcp/security/advisories/new), as described in [SECURITY.md](SECURITY.md). Never include credentials, tenant ids or client data in an issue.
+Report vulnerabilities privately through GitHub's [private vulnerability reporting](https://github.com/patrickking67/ninjaone-mcp/security/advisories/new), as described in [SECURITY.md](SECURITY.md). Never include credentials, tenant ids or client data in an issue.
 
 ## License
 

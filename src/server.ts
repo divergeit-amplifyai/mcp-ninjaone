@@ -21,6 +21,7 @@ import { registerDiagnosticTools } from './tools/diagnostics.js';
 import { registerPassthroughTools } from './tools/passthrough.js';
 import { registerPrompts } from './tools/prompts.js';
 import { registerResources } from './tools/resources.js';
+import { registerSkillResources, registerSkillTools } from './tools/skills.js';
 import { registerViewTools } from './tools/views.js';
 import { registerWorkflowTools } from './tools/workflows.js';
 
@@ -41,6 +42,8 @@ export const INSTRUCTIONS = [
   `Diagnostics: ${p}_status_server (configuration, no API call), ${p}_status_gate (why a write refused), ${p}_test_connection (proves the credential).`,
   '',
   'Secrets: secure custom field values are never requested. Signed and tokenized URLs (attachments, installers, exports) come only from the gated download tools with reveal: true.',
+  '',
+  `Skills: ${p}_list_skills lists the bundled playbooks (fleet triage, patch review, device investigation, alert hygiene, client review, ticketing, scripts, remote deploy and more); ${p}_get_skill returns one as Markdown to follow. They are also resources at skill://ninjaone/<name>/SKILL.md. When a request matches a playbook, load it first.`,
   '',
   'Prompts: fleet_triage, patch_review, device_triage and setup_check run the common workflows.',
   '',
@@ -96,7 +99,9 @@ export function createServer(config: Config, options: CreateOptions = {}): Creat
   registerWorkflowTools(server, ctx);
   if (on.has('api')) registerPassthroughTools(server, ctx);
   if (on.has('views')) registerViewTools(server, ctx);
+  registerSkillTools(server, ctx);
   registerResources(server);
+  registerSkillResources(server);
   registerPrompts(server);
   return { server, tools: ctx.tools };
 }

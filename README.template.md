@@ -46,7 +46,7 @@ Desktop, not in a file.
 ### Claude Code plugin
 
 ```bash
-claude plugin marketplace add divergeitamplifyai/<repo>
+claude plugin marketplace add patrickking67/<repo>
 claude plugin install <name>@<repo>
 ```
 

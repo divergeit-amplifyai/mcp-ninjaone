@@ -1,5 +1,5 @@
 {
-  "name": "ninja-one-mcp",
+  "name": "ninjaone-mcp",
   "owner": {
     "name": "Patrick King",
     "url": "https://github.com/patrickking67"
@@ -13,7 +13,7 @@
       "source": "./plugins/ninjaone",
       "description": "NinjaOne RMM: fleet health, devices, patching, alerts, reports, ticketing and documentation. Read-only by default.",
       "category": "productivity",
-      "homepage": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme"
+      "homepage": "https://github.com/patrickking67/ninjaone-mcp#readme"
     }
   ]
 }

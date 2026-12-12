@@ -93,7 +93,7 @@ The same server runs over Streamable HTTP on two lanes, built from the shared ki
 
 One codebase ships four ways:
 
-- `npx -y github:divergeitamplifyai/ninja-one-mcp`: `bin/` runs `dist/` when it is built, and the committed bundle otherwise, so a git install needs no build.
+- `npx -y github:patrickking67/ninjaone-mcp`: `bin/` runs `dist/` when it is built, and the committed bundle otherwise, so a git install needs no build.
 - `plugins/ninjaone/`: Claude Code (`.claude-plugin/plugin.json`, with `userConfig` and a keychain-stored secret) and Codex (portable `plugin.json` and `mcp.json`). Both run the same single-file bundle with plain `node`.
 - `build/ninja-one-mcp.mcpb`: Claude Desktop, built from the same bundle.
 - `Dockerfile`: the remote image. It builds from source and runs on distroless as non-root. Release tags publish it to GHCR and `azd up` builds it into your own registry. The Cloudflare Worker does not use the image: wrangler bundles `src/worker/index.ts`.

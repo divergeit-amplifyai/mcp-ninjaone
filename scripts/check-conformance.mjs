@@ -244,12 +244,24 @@ for (const required of [`${P}_status_server`, `${P}_status_gate`, `${P}_test_con
   }
 }
 
+/** Product terms that keep a capital inside a sentence-case title. */
+const TITLE_TERMS = new Set(['Windows']);
+
 for (const tool of tools) {
   const n = tool.name;
   const a = tool.annotations ?? {};
   check(NAME.test(n), `${n}: not ${P}_<verb>_<noun> in lowercase snake_case`);
   check(n.length <= 64, `${n}: longer than 64 characters`);
   check(typeof tool.title === 'string' && tool.title.length > 0, `${n}: no title`);
+  // Titles are sentence case with no vendor name: hosts group tools under the server already.
+  // Only the first word is capitalized; later words are lowercase unless an acronym or product term.
+  const titleWords = String(tool.title ?? '').split(' ');
+  check(!/ninja\s*one/i.test(tool.title ?? ''), `${n}: title "${tool.title}" names the vendor`);
+  check(/^[A-Z0-9]/.test(titleWords[0] ?? ''), `${n}: title "${tool.title}" does not start with a capital`);
+  for (const w of titleWords.slice(1)) {
+    check(/^[a-z0-9]/.test(w) || /^[A-Z0-9]{2,}s?$/.test(w) || TITLE_TERMS.has(w), `${n}: title "${tool.title}" is not sentence case ("${w}")`);
+  }
+  check(a.title === undefined || a.title === tool.title, `${n}: annotations.title differs from title`);
   check(typeof tool.description === 'string' && tool.description.length >= 40, `${n}: description missing or under 40 characters`);
   for (const hint of ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint']) {
     check(typeof a[hint] === 'boolean', `${n}: annotations.${hint} is not set explicitly`);

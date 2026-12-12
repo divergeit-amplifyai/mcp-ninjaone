@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+Version 0.2.0 in package.json and every manifest.
+
 ### Breaking changes
 
 The remote lanes now use the shared deployment kit (LANES.md). Transport settings carry the kit's `MCP_*` names and there are no aliases for the old ones. Stdio, `.mcpb` and plugin settings (`NINJAONE_*`) and every tool name are unchanged.
@@ -35,6 +37,9 @@ Also:
 
 ### Added
 
+- **Skills on every lane:** `ninjaone_list_skills` and `ninjaone_get_skill` (read, core toolset) and `skill://ninjaone/<name>/SKILL.md` resources serve the 13 plugin skills from the server, so the `.mcpb` and the remote lanes carry them. `scripts/gen-docs.mjs` inlines `plugins/ninjaone/skills/*/SKILL.md` into `src/generated/llms.ts` and refuses a skill whose name does not match its folder or whose description is empty or over 1024 characters. `test/skills.test.mjs` checks the front matter, that the served text matches the files, and that a skill names only registered tools.
+- The `.mcpb` packs `skills/` beside `server/`, and `pack:mcpb` runs `mcpb validate` (CLI 2.1.2, through npx) on the staged manifest before zipping.
+
 - **Remote lanes from the kit:** `src/remote/` (settings, jose-based Entra, Access and bearer auth, one web-standard `/mcp` handler), `src/http/` and `src/worker/`, with the refusal tests for both runtimes. Query strings on `/mcp`, non-loopback `Host` headers on a loopback listener, and any method but `POST` and `OPTIONS` are refused.
 - **Deploy workflows:** manual, environment-gated `deploy-azure.yml` (OpenID Connect) and `deploy-cloudflare.yml`, off until `DEPLOY_AZURE_ENABLED` or `DEPLOY_CLOUDFLARE_ENABLED` is `true`, each ending with a smoke test.
 - `npm run check:remote` (lane checks) is part of `npm run check`.
@@ -48,6 +53,10 @@ Also:
 - **Server icon on every lane:** `serverInfo.icons` carries the NinjaOne mark as an SVG data URI, so stdio, the `.mcpb`, the plugin, Azure and Cloudflare all advertise the same icon with no network fetch. The plugin, `.mcpb`, site favicon, header mark and social card use the same mark.
 
 ### Changed
+
+- The repository moved to `patrickking67/ninjaone-mcp`. Links, the container image name, both marketplace names (`ninjaone-mcp`, so the plugin installs as `ninjaone@ninjaone-mcp`) and the manifests follow it. The npm package, bin and `~/.config/ninja-one-mcp/.env` path are unchanged.
+- Tool titles are sentence case with no vendor name ("Reboot device", not "Reboot Device"); acronyms and product terms keep their casing. Tool names are unchanged. STANDARD.md N3 says so and `check-conformance.mjs` enforces it.
+- `.mcpb`: Allow destructive actions is a boolean switch instead of a "true"/"false" string. Claude Desktop passes it to the server as the same string.
 
 - `ninjaone_set_device_maintenance` now documents `start` and `end` as ISO-8601 or epoch milliseconds, as the spec says (it said epoch seconds).
 - Site focus rings use the NinjaOne navy and green; the Codex plugin brand color is NinjaOne navy.
