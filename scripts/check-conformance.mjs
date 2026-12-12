@@ -198,6 +198,9 @@ for (const file of REQUIRED_FILES) check(existsSync(join(ROOT, file)), `missing 
 const NAME = new RegExp(`^${P}_[a-z0-9]+(?:_[a-z0-9]+)+$`);
 const readMode = await withServer({}, async (client) => {
   const tools = await listAll(client);
+  // MCP 2026-07-28: servers SHOULD return tools/list in a deterministic order.
+  const again = (await listAll(client)).map((t) => t.name);
+  check(JSON.stringify(again) === JSON.stringify(tools.map((t) => t.name)), 'tools/list order changed between two calls; it must be deterministic');
   const instructions = client.getInstructions() ?? '';
   const results = {};
 

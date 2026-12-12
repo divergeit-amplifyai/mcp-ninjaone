@@ -154,6 +154,11 @@ And what every remote lane does:
   `<PREFIX>_ALLOW_DESTRUCTIVE` are read from the environment or wrangler vars
   once. Nothing in a request can change them. With `MCP_RBAC_*` set, the caller's verified
   roles or groups can only narrow them for that request (`ctx.config.callerTier`).
+- **No inbound rate limit in the server.** Each request is stateless, so a
+  per-caller limit belongs at the edge: Cloudflare WAF rate limiting rules on
+  lane (e), an Azure Front Door or API Management policy in front of lane (d)
+  when the endpoint is shared widely. Outbound calls already back off on the
+  vendor's 429.
 - **`/healthz`** answers `{status, server, version}` with no auth and no
   upstream call. Container probes and deploy smoke tests use it.
 - **RFC 9728** metadata at `/.well-known/oauth-protected-resource` and

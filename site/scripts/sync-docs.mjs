@@ -3,7 +3,7 @@
 // Relative links are rewritten: a page in the site becomes a site link, an
 // image in docs/assets is copied to public/assets, anything else points at
 // the file on GitHub.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -70,6 +70,25 @@ for (const [file, slug, fixedTitle] of pages) {
   const note = `<!-- Generated from ${file} by site/scripts/sync-docs.mjs. Edit that file. -->\n`;
   writeFileSync(join(out, `${slug}.md`), front + note + convert(body, file).trimStart());
 }
+
+// Figures and skills for the home page, read from the repo so they never drift.
+const readme = readFileSync(join(repo, 'README.md'), 'utf8');
+const m = readme.match(/^(\d+) tools: (\d+) read, (\d+) interactive views, (\d+) write, (\d+) destructive\./m);
+if (!m) throw new Error('README tool count line not found; update sync-docs.mjs');
+const ops = readme.match(/All (\d+) operations/);
+const skillsDir = join(repo, 'plugins/ninjaone/skills');
+const skills = readdirSync(skillsDir).sort().map((name) => {
+  const text = readFileSync(join(skillsDir, name, 'SKILL.md'), 'utf8');
+  const desc = text.match(/^description:\s*(.+)$/m)?.[1] ?? '';
+  return { name, summary: desc.split(/ - | Use when/)[0].replace(/\.$/, '') };
+});
+const data = {
+  tools: Number(m[1]), operations: Number(ops?.[1] ?? 0),
+  kinds: { read: Number(m[2]), interactive: Number(m[3]), write: Number(m[4]), destructive: Number(m[5]) },
+  skills,
+};
+mkdirSync(join(site, 'src/data'), { recursive: true });
+writeFileSync(join(site, 'src/data/generated.json'), JSON.stringify(data, null, 2));
 
 writeFileSync(join(out, 'index.mdx'), readFileSync(join(site, 'src/home.mdx'), 'utf8'));
 console.log(`synced ${pages.length} pages and the home page into ${relative(site, out)}`);
