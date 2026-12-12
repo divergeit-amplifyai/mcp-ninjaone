@@ -11,15 +11,17 @@
 </p>
 
 <p align="center">
+  <a href="https://patrickking67.github.io/ninjaone-mcp/">Docs site</a> ·
   <a href="#install">Install</a> ·
   <a href="docs/TOOLS.md">Tool catalog</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="docs/deploy-azure.md">Azure</a> ·
   <a href="docs/deploy-cloudflare.md">Cloudflare</a> ·
+  <a href="docs/deploy-aws.md">AWS</a> ·
   <a href="plugins/ninjaone/README.md">Plugin</a>
 </p>
 
-An MCP server that gives AI agents safe, complete access to the NinjaOne RMM Public API v2. It is read only by default, with two gates for anything that changes a device.
+An MCP server that gives AI agents safe, complete access to the NinjaOne RMM Public API v2. It is read only by default, with two gates for anything that changes a device. The same documentation, searchable, is at [patrickking67.github.io/ninjaone-mcp](https://patrickking67.github.io/ninjaone-mcp/).
 
 ## What it does
 

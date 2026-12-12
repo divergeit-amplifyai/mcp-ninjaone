@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 Version 0.2.3 in package.json and every manifest.
 
+### Added
+
+- **Documentation site** at https://patrickking67.github.io/ninjaone-mcp/, built with Astro Starlight from `README.md`, `docs/` and the plugin README by `site/`, and deployed to GitHub Pages by `.github/workflows/pages.yml` (actions pinned by SHA, builds on pull requests, deploys from `main`). The `.mcpb` manifest's `documentation` link points at it.
+- **AWS deploy steps**, `docs/deploy-aws.md`: the lane (d) image on ECS Fargate behind an ALB. Manual steps, not a checked lane.
+
 ### Breaking changes
 
 The remote lanes now use the shared deployment kit (LANES.md). Transport settings carry the kit's `MCP_*` names and there are no aliases for the old ones. Stdio, `.mcpb` and plugin settings (`NINJAONE_*`) and every tool name are unchanged.
