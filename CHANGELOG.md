@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 Version 0.2.3 in package.json and every manifest.
 
+### Added
+
+- **Documentation site** at https://patrickking67.github.io/ninjaone-mcp/, built with Astro Starlight from `README.md`, `docs/` and the plugin README by `site/`, and deployed to GitHub Pages by `.github/workflows/pages.yml` (actions pinned by SHA, builds on pull requests, deploys from `main`). The `.mcpb` manifest's `documentation` link points at it.
+- **Remote client guidance** in the README: `allowed_tools` for the OpenAI Responses API and xAI, and a pre-registered Entra client for Claude.ai and ChatGPT connectors, which cannot register themselves with Entra.
+- **AWS deploy steps**, `docs/deploy-aws.md`: the lane (d) image on ECS Fargate behind an ALB. Manual steps, not a checked lane.
+
+### Known gaps
+
+- MCP protocol revision 2026-07-28 is not negotiated yet. The newest published TypeScript SDK (1.32.2, pinned here) supports up to 2025-11-25, which current clients still accept. Upgrade when an SDK release supports 2026-07-28.
+
 ### Breaking changes
 
 The remote lanes now use the shared deployment kit (LANES.md). Transport settings carry the kit's `MCP_*` names and there are no aliases for the old ones. Stdio, `.mcpb` and plugin settings (`NINJAONE_*`) and every tool name are unchanged.

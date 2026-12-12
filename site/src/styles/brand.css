@@ -1,0 +1,52 @@
+/* DivergeIT brand tokens (divergeit.com/brand/tokens.json, v2.2.0) mapped to
+   Starlight's variables. Light is the default; dark uses the navy ground and
+   green links. One typeface, system fallback, no web font loaded. */
+:root {
+  --sl-font: 'Instrument Sans', system-ui, sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e6f4ee;
+  --sl-color-accent: #007d52;
+  --sl-color-accent-high: #0b4f3a;
+  --sl-color-white: #10202e;
+  --sl-color-gray-1: #10202e;
+  --sl-color-gray-2: #10202e;
+  --sl-color-gray-3: #51606c;
+  --sl-color-gray-4: #51606c;
+  --sl-color-gray-5: #e4e9e6;
+  --sl-color-gray-6: #f6f8f7;
+  --sl-color-gray-7: #f6f8f7;
+  --sl-color-black: #ffffff;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #0b4f3a;
+  --sl-color-accent: #00a76c;
+  --sl-color-accent-high: #e6f4ee;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #ffffff;
+  --sl-color-gray-2: rgb(255 255 255 / 0.8);
+  --sl-color-gray-3: rgb(255 255 255 / 0.7);
+  --sl-color-gray-4: rgb(255 255 255 / 0.7);
+  --sl-color-gray-5: rgb(255 255 255 / 0.1);
+  --sl-color-gray-6: #0c1e30;
+  --sl-color-black: #0a1826;
+}
+h1, h2 { font-weight: 700; letter-spacing: -0.025em; }
+h3 { font-weight: 600; letter-spacing: -0.025em; }
+table { font-variant-numeric: tabular-nums; }
+/* Button labels stay white on green-deep in both themes. */
+.sl-link-button.primary { background: #007d52; border-color: #007d52; color: #ffffff; }
+
+/* Home page: cards rise in on load, hero title settles. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: settle .7s ease-out both; }
+  .hero .tagline, .hero .sl-flex { animation: settle .7s ease-out .12s both; }
+  .card-grid > * { animation: settle .6s ease-out both; }
+  .card-grid > *:nth-child(2) { animation-delay: .08s; }
+  .card-grid > *:nth-child(3) { animation-delay: .16s; }
+  .card-grid > *:nth-child(4) { animation-delay: .24s; }
+  .card-grid > * { transition: border-color .2s; }
+  .card-grid > *:hover { border-color: var(--sl-color-accent); }
+}
+@keyframes settle { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
