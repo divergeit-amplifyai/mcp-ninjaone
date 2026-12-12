@@ -1,16 +1,16 @@
 {
   "name": "ninja-one-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "MCP server for the NinjaOne Public API v2: devices, organizations, patching, reports, ticketing, documentation and ITAM, read-only by default.",
   "private": false,
   "license": "MIT",
   "author": "Patrick King (https://github.com/patrickking67)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/divergeitamplifyai/ninja-one-mcp.git"
+    "url": "git+https://github.com/patrickking67/ninjaone-mcp.git"
   },
-  "homepage": "https://github.com/divergeitamplifyai/ninja-one-mcp#readme",
-  "bugs": "https://github.com/divergeitamplifyai/ninja-one-mcp/issues",
+  "homepage": "https://github.com/patrickking67/ninjaone-mcp#readme",
+  "bugs": "https://github.com/patrickking67/ninjaone-mcp/issues",
   "keywords": [
     "mcp",
     "model-context-protocol",

@@ -201,7 +201,7 @@ export async function startServer(env) {
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [join(ROOT, 'dist/index.js')],
-    env: { ...getDefaultEnvironment(), NINJAONE_ENV_FILE: 'none', ...env },
+    env: { ...getDefaultEnvironment(), NINJAONE_ENV_FILE: 'none', NINJAONE_1PASSWORD: 'off', ...env },
     stderr: 'pipe',
   });
   let stderr = '';

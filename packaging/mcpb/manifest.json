@@ -3,7 +3,7 @@
   "manifest_version": "0.4",
   "name": "ninjaone",
   "display_name": "NinjaOne",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Connects to NinjaOne RMM so an MSP can review and manage its clients' devices through the NinjaOne Public API, read only by default.",
   "long_description": "This server connects to NinjaOne, the remote monitoring and management platform, through its Public API v2. It is built for MSPs and IT teams that look after many client organizations from one NinjaOne account.\n\nIt helps with the everyday work of running a fleet: checking the health of every client at a glance, investigating one device, reviewing patch status and failures, working through alerts and tickets, and keeping documentation and asset records current. Interactive views and bundled playbooks cover the common jobs.\n\nIt stays read only until you change that. Changes need Mode set to write, and actions that cannot be undone, such as reboots, scripts and patch installs, also need Allow destructive actions. Every change is confirmed on the call, and an optional list of organization IDs keeps every request inside the clients you name. Secure custom field values are never requested.\n\nSetup: in NinjaOne, go to Administration > Apps > API and add a client app with the API Services (machine-to-machine) platform and the client credentials grant. Give it the monitoring scope for reads, and management or control only if you plan to make changes. Then enter the client ID, client secret and region. This is an independent project, not affiliated with or endorsed by NinjaOne.",
   "author": {
@@ -50,22 +50,22 @@
     "client_id": {
       "type": "string",
       "title": "Client ID",
-      "description": "NinjaOne API client id (Administration > Apps > API).",
-      "required": true
+      "description": "NinjaOne API client ID (Administration > Apps > API). Leave empty to use the ninjaone entry of the local 1Password sources file.",
+      "required": false
     },
     "client_secret": {
       "type": "string",
       "title": "Client secret",
-      "description": "NinjaOne API client secret. Stored by Claude Desktop, never shown to the model.",
+      "description": "NinjaOne API client secret. Stored by Claude Desktop, never shown to the model. Leave empty to use 1Password, as for the client ID.",
       "sensitive": true,
-      "required": true
+      "required": false
     },
     "region": {
       "type": "string",
       "title": "Region",
-      "description": "us (app.ninjarmm.com), us2, eu, ca or oc.",
-      "default": "us",
-      "required": true
+      "description": "us (app.ninjarmm.com), us2, eu, ca or oc. Leave empty to take NINJAONE_REGION from 1Password.",
+      "default": "",
+      "required": false
     },
     "scopes": {
       "type": "string",

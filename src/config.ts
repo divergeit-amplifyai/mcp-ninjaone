@@ -10,6 +10,7 @@
 
 import { ENV, REGIONS, SCOPES, type Scope } from './constants.js';
 import type { EnvFileResult } from './envfile.js';
+import type { OnePasswordResult } from './onepassword.js';
 import { parseToolsets, type Toolset } from './toolsets.js';
 
 type Env = Record<string, string | undefined>;
@@ -43,6 +44,8 @@ export interface Config {
   toolsets: Set<Toolset>;
   /** The credentials file, when one was found (set by the entry point). */
   envFile?: EnvFileResult | undefined;
+  /** Keys taken from the 1Password sources file (stdio only). Set by the stdio entry point. */
+  onePassword?: OnePasswordResult | undefined;
   /** Where a stdio process looks for the credentials file (set by the stdio entry point; unset on remote lanes). */
   envFilePath?: string | undefined;
   /** Required variables that are not set. */

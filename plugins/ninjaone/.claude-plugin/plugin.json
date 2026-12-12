@@ -1,7 +1,7 @@
 {
   "name": "ninjaone",
   "displayName": "NinjaOne",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Connects to NinjaOne RMM so an MSP can review and manage its clients' devices through the NinjaOne Public API, read only by default.",
   "author": {
     "name": "Patrick King",

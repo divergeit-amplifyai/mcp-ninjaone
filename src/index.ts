@@ -12,15 +12,21 @@
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { loadConfig } from './config.js';
 import { applyEnvFile, defaultEnvFilePath } from './envfile.js';
+import { applyOnePassword, clearTemplates } from './onepassword.js';
 import { SERVER_NAME, SERVER_VERSION } from './constants.js';
 import { logStderr, registerSecret } from './redact.js';
 import { createServer } from './server.js';
 
 async function main(): Promise<void> {
-  // Only stdio reads the credentials file; a container or Worker has none.
+  // Only stdio reads 1Password and the credentials file; a container or Worker has neither.
+  // Order per key: client settings, then 1Password (when the id and secret are empty), then the file.
+  clearTemplates();
+  const onePassword = applyOnePassword();
   const envFile = applyEnvFile();
   const config = loadConfig();
   config.envFile = envFile;
+  config.onePassword = onePassword;
+  if (onePassword?.problem) config.problems.push(onePassword.problem);
   // NINJAONE_ENV_FILE=none turns the file off, so there is no path to suggest.
   config.envFilePath = process.env.NINJAONE_ENV_FILE?.trim().toLowerCase() === 'none' ? undefined : defaultEnvFilePath();
   if (envFile?.problem) config.problems.push(envFile.problem);
@@ -44,6 +50,7 @@ async function main(): Promise<void> {
     missing_env_vars: config.missing,
     config_problems: config.problems,
     env_file_keys: config.envFile?.loaded ?? [],
+    onepassword_keys: config.onePassword?.loaded ?? [],
     tools: tools.size,
   });
 }
