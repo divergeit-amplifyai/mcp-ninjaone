@@ -17,6 +17,7 @@ Start with the [README](../README.md) for install, configuration and the safety 
 |---|---|
 | [deploy-azure.md](deploy-azure.md) | You run a shared endpoint on Azure Container Apps with Entra ID sign-in and app roles. |
 | [deploy-cloudflare.md](deploy-cloudflare.md) | You run a shared endpoint on Cloudflare Workers behind Cloudflare Access. |
+| [deploy-aws.md](deploy-aws.md) | You run a shared endpoint on AWS ECS Fargate from the same container image. Manual steps, not a checked lane. |
 | [LANES.md](../LANES.md) | You want the rules every lane follows: settings, refusals, workflows. |
 
 ## Build on it
